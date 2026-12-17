@@ -10,6 +10,8 @@
   "resources": {
     "summary": "https://ferrum-os.vercel.app/llms.txt",
     "fullContext": "https://ferrum-os.vercel.app/llms-full.txt",
+    "identity": "https://ferrum-os.vercel.app/what-is-ferrumos.md",
+    "faq": "https://ferrum-os.vercel.app/faq.md",
     "capabilities": "https://ferrum-os.vercel.app/capabilities.json",
     "benchmarks": "https://ferrum-os.vercel.app/benchmarks.json",
     "proof": "https://ferrum-os.vercel.app/proof.md",

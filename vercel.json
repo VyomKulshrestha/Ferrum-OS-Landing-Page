@@ -23,7 +23,7 @@
       "source": "/",
       "headers": [
         { "key": "Vary", "value": "Accept" },
-        { "key": "Link", "value": "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"" }
+        { "key": "Link", "value": "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\", </what-is-ferrumos.md>; rel=\"describedby\"; type=\"text/markdown\"" }
       ]
     },
     {
@@ -38,6 +38,13 @@
       "headers": [
         { "key": "Vary", "value": "Accept" },
         { "key": "Link", "value": "</research.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"" }
+      ]
+    },
+    {
+      "source": "/faq",
+      "headers": [
+        { "key": "Vary", "value": "Accept" },
+        { "key": "Link", "value": "</faq.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"" }
       ]
     },
     {
@@ -79,7 +86,7 @@
       ]
     },
     {
-      "source": "/(index.md|proof.md|research.md|changelog.md)",
+      "source": "/(index.md|proof.md|research.md|changelog.md|faq.md|what-is-ferrumos.md)",
       "headers": [
         { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=3600" }

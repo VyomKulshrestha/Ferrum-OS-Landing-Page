@@ -27,6 +27,7 @@ export default defineConfig({
         home: resolve(import.meta.dirname, 'index.html'),
         proof: resolve(import.meta.dirname, 'proof.html'),
         research: resolve(import.meta.dirname, 'research.html'),
+        faq: resolve(import.meta.dirname, 'faq.html'),
       },
     },
   },

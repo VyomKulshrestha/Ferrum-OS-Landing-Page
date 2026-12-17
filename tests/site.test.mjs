@@ -4,6 +4,14 @@ import { test } from 'node:test'
 
 const text = async (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8')
 
+const PAPER_DOIS = [
+  '10.5281/zenodo.24189855',
+  '10.5281/zenodo.22092356',
+  '10.5281/zenodo.24189826',
+  '10.5281/zenodo.24405606',
+  '10.5281/zenodo.25083194',
+]
+
 test('the cinematic has eight complete, unique, statically rendered chapters', async () => {
   const [html, source, controller, styles] = await Promise.all([
     text('index.html'),
@@ -20,7 +28,7 @@ test('the cinematic has eight complete, unique, statically rendered chapters', a
   assert.equal((source.match(/\n\s+poster: '/g) ?? []).length, 8)
   assert.equal((source.match(/\n\s+scroll: /g) ?? []).length, 8)
   assert.equal((html.match(/class="scene-media(?: is-active)?"/g) ?? []).length, 8)
-  assert.match(html, /<h1 id="title-forge">An agentic OS, forged from the kernel up\.<\/h1>/)
+  assert.match(html, /<h1 id="title-forge">FerrumOS: an agentic OS, forged from the kernel up\.<\/h1>/)
   assert.match(html, /<noscript><p class="noscript-notice">/)
   assert.doesNotMatch(html, /<footer>/)
   assert.doesNotMatch(html, /progress-rail/)
@@ -78,10 +86,10 @@ test('the landing page exposes semantic and agent-readable evidence', async () =
 
   assert.match(html, /SoftwareApplication/)
   assert.match(html, /"@type": "WebSite"/)
-  assert.match(html, /"dateModified": "2026-08-14"/)
+  assert.match(html, /"dateModified": "2026-12-17"/)
   assert.match(html, /"sameAs": \[/)
   assert.match(html, /Skip to the FerrumOS journey/)
-  for (const page of [html, proofHtml, researchHtml]) {
+  for (const page of [html, proofHtml, researchHtml, await text('faq.html')]) {
     assert.doesNotMatch(page, /fonts\.(?:googleapis|gstatic)\.com/)
     assert.doesNotMatch(page, /href="\/(?:proof|research)\.html"/)
     const jsonLd = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
@@ -94,14 +102,20 @@ test('the landing page exposes semantic and agent-readable evidence', async () =
   const sourceCommit = JSON.parse(capabilities).source.commit
   assert.ok(proofHtml.includes(`Source ${sourceCommit}`))
   assert.ok(proofHtml.includes(`"version": "${sourceCommit}"`))
-  assert.doesNotMatch(researchHtml, /"sameAs"/)
-  assert.match(researchHtml, /"citation": \[\s*"https:\/\/doi\.org\/10\.5281\/zenodo\.21829808",\s*"https:\/\/doi\.org\/10\.5281\/zenodo\.21829193"/)
-  assert.match(html, /href="https:\/\/doi\.org\/10\.5281\/zenodo\.21829808">Read the research paper/)
+  for (const doi of PAPER_DOIS) {
+    assert.ok(researchHtml.includes(`href="https://doi.org/${doi}"`), `research page links ${doi}`)
+    assert.ok(researchHtml.includes(`"@id": "https://doi.org/${doi}"`), `research page describes ${doi} in JSON-LD`)
+    assert.ok(html.includes(`"@id": "https://doi.org/${doi}"`), `homepage references ${doi}`)
+    assert.ok(llms.includes(`https://doi.org/${doi}`), `llms.txt lists ${doi}`)
+  }
+  assert.match(researchHtml, /id="papers"/)
+  assert.match(html, /href="\/research#papers">Read the papers/)
+  assert.match(html, /"sameAs": \[\s*"https:\/\/orcid\.org\/0009-0009-1434-7148"/)
   assert.match(llms, /no live-EEG accuracy or medical claim/i)
   assert.match(llmsFull, /0\.2 percentage-point difference does not establish a material JEPA safety advantage/i)
   assert.match(llmsFull, /Distinguish the v0\.1\.1 tagged release from current main/i)
   assert.match(proof, /simple baseline result/i)
-  assert.match(sitemap, /<lastmod>2026-08-14<\/lastmod>/)
+  assert.match(sitemap, /<loc>https:\/\/ferrum-os\.vercel\.app\/faq<\/loc><lastmod>2026-12-17<\/lastmod>/)
 
   const capabilityData = JSON.parse(capabilities)
   assert.equal(capabilityData.schemaVersion, 2)
@@ -178,10 +192,11 @@ test('machine endpoints reference local schemas and do not impersonate a runtime
 })
 
 test('deployment metadata negotiates Markdown and enforces browser safety headers', async () => {
-  const [html, proofHtml, researchHtml, markdown, proofMarkdown, researchMarkdown, configSource, middlewareSource] = await Promise.all([
+  const [html, proofHtml, researchHtml, faqHtml, markdown, proofMarkdown, researchMarkdown, configSource, middlewareSource] = await Promise.all([
     text('index.html'),
     text('proof.html'),
     text('research.html'),
+    text('faq.html'),
     text('public/index.md'),
     text('public/proof.md'),
     text('public/research.md'),
@@ -190,11 +205,12 @@ test('deployment metadata negotiates Markdown and enforces browser safety header
   ])
   const config = JSON.parse(configSource)
   const { acceptsMarkdown, config: middlewareConfig, MARKDOWN_ROUTES, default: middleware } = await import('../middleware.js')
-  assert.deepEqual(middlewareConfig.matcher, ['/', '/proof', '/research'])
+  assert.deepEqual(middlewareConfig.matcher, ['/', '/proof', '/research', '/faq'])
   assert.deepEqual([...MARKDOWN_ROUTES], [
     ['/', '/index.md'],
     ['/proof', '/proof.md'],
     ['/research', '/research.md'],
+    ['/faq', '/faq.md'],
   ])
   assert.equal(acceptsMarkdown('text/markdown'), true)
   assert.equal(acceptsMarkdown('text/html, text/markdown;q=0.8'), true)
@@ -213,11 +229,12 @@ test('deployment metadata negotiates Markdown and enforces browser safety header
   assert.match(html, /rel="alternate" type="text\/markdown" href="\/index\.md"/)
   assert.match(proofHtml, /rel="alternate" type="text\/markdown" href="\/proof\.md"/)
   assert.match(researchHtml, /rel="alternate" type="text\/markdown" href="\/research\.md"/)
+  assert.match(faqHtml, /rel="alternate" type="text\/markdown" href="\/faq\.md"/)
   assert.match(markdown, /Current main contains newer research/i)
   assert.match(proofMarkdown, /simple baseline result/i)
   assert.match(researchMarkdown, /learned forecast add caution/i)
 
-  for (const route of ['/', '/proof', '/research']) {
+  for (const route of ['/', '/proof', '/research', '/faq']) {
     const routeHeaders = config.headers.find((entry) => entry.source === route).headers
     const routeHeaderMap = Object.fromEntries(routeHeaders.map(({ key, value }) => [key, value]))
     assert.equal(routeHeaderMap.Vary, 'Accept')
@@ -302,5 +319,42 @@ test('generated scenes ship as playable, bounded media with lossless handoffs', 
   ]) {
     const image = await stat(new URL(`../public/posters-webp/${poster}`, import.meta.url))
     assert.ok(image.size > 50_000 && image.size < 1_000_000)
+  }
+})
+
+test('the FAQ answers identity questions and its structured data matches the visible text', async () => {
+  const [faqHtml, faqMarkdown, identity, llms, robots] = await Promise.all([
+    text('faq.html'),
+    text('public/faq.md'),
+    text('public/what-is-ferrumos.md'),
+    text('public/llms.txt'),
+    text('public/robots.txt'),
+  ])
+  const ld = JSON.parse(faqHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+  const faq = ld['@graph'].find((node) => node['@type'] === 'FAQPage')
+  const visible = [...faqHtml.matchAll(/<article class="faq-item" id="q\d+">\s*<h3>([^<]+)<\/h3>/g)].map((match) => match[1].replaceAll('&#x27;', "'"))
+  assert.deepEqual(faq.mainEntity.map((question) => question.name), visible)
+  assert.ok(visible.length >= 10)
+  assert.match(faqHtml, /<h1>What is FerrumOS\?<\/h1>/)
+  for (const page of [faqHtml, faqMarkdown, identity, llms]) {
+    assert.match(page, /Ferrum Health/)
+    assert.match(page, /getferrum\.com/)
+    assert.match(page, /ferrumos\.com/)
+  }
+  for (const doi of PAPER_DOIS) assert.ok(identity.includes(doi))
+  assert.match(robots, /User-agent: OAI-SearchBot/)
+  assert.match(robots, /User-agent: PerplexityBot/)
+  assert.match(robots, /Sitemap: https:\/\/ferrum-os\.vercel\.app\/sitemap\.xml/)
+  assert.doesNotMatch(robots, /Disallow/)
+})
+
+test('new findability copy avoids em dashes and names no unpublished or embargoed work', async () => {
+  const files = ['faq.html', 'public/faq.md', 'public/what-is-ferrumos.md', 'public/llms.txt', 'public/index.md', 'public/research.md', 'public/llms-full.txt', 'research.html', 'index.html']
+  for (const file of files) {
+    const content = await text(file)
+    assert.doesNotMatch(content, /Thresholds That Travel|Thresholds in the Wild|Robotarium|Stella|24123217|24035417/i, file)
+  }
+  for (const file of ['faq.html', 'public/faq.md', 'public/what-is-ferrumos.md', 'public/llms.txt']) {
+    assert.doesNotMatch(await text(file), /\u2014/, file)
   }
 })

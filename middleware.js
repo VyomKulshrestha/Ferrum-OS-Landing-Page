@@ -4,10 +4,11 @@ export const MARKDOWN_ROUTES = new Map([
   ['/', '/index.md'],
   ['/proof', '/proof.md'],
   ['/research', '/research.md'],
+  ['/faq', '/faq.md'],
 ])
 
 export const config = {
-  matcher: ['/', '/proof', '/research'],
+  matcher: ['/', '/proof', '/research', '/faq'],
 }
 
 export function acceptsMarkdown(header = '') {

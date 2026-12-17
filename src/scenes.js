@@ -3,9 +3,9 @@ export const scenes = [
     id: 'forge',
     number: '01',
     chapter: 'Boot below the app layer',
-    title: 'An agentic OS, forged from the kernel up.',
+    title: 'FerrumOS: an agentic OS, forged from the kernel up.',
     body:
-      'FerrumOS boots a Rust x86-64 kernel and a real Ring-3 userland. Intelligence lives above the kernel; scheduling, memory, interrupts, and drivers stay deterministic.',
+      'FerrumOS is an open-source research operating system. It boots a Rust x86-64 kernel and a real Ring-3 userland. Intelligence lives above the kernel; scheduling, memory, interrupts, and drivers stay deterministic.',
     tags: ['Rust + x86-64', 'Bootable research OS', 'Deterministic kernel'],
     note:
       'Validated against the documented QEMU/Bochs profile—not broad PC compatibility or a production hardware deployment.',

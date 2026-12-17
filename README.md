@@ -20,7 +20,9 @@ Scenes 2–8 were conditioned from lossless PNGs extracted from the prior source
 ## Evidence surfaces
 
 - `/proof` — measured results, baselines, and limitations
-- `/research` — world-model, physical simulator, and neural claim boundaries
+- `/research` — world-model, physical simulator, and neural claim boundaries, plus every published paper and dataset with its DOI
+- `/faq` and `/faq.md` — what FerrumOS is, what it is not (other products named Ferrum), and common questions, with FAQPage structured data
+- `/what-is-ferrumos.md` — canonical identity page for search engines and AI assistants
 - `/capabilities.json` — machine-readable system surface
 - `/benchmarks.json` — machine-readable benchmark summary
 - `/proof.md`, `/research.md`, `/llms.txt`, and `/llms-full.txt` — compact and full agent-readable context
@@ -62,9 +64,15 @@ The site is a Vite multipage build deployed with Vercel.
 
 ## Primary research
 
-- [Technical report](https://doi.org/10.5281/zenodo.21829808)
-- [Dataset v1.0.0](https://doi.org/10.5281/zenodo.21829193)
+- [When Agents Control the Kernel, technical report v1.3](https://doi.org/10.5281/zenodo.24189855)
+- [Learned Caution, Deterministic Authority, technical report v1.1](https://doi.org/10.5281/zenodo.22092356)
+- [Prediction Is Not Permission, technical report v1.4](https://doi.org/10.5281/zenodo.24189826)
+- [The Operator in the Loop, preprint v1.0](https://doi.org/10.5281/zenodo.24405606)
+- [Ferrum and RelicTek ledger gate, report v1.0](https://doi.org/10.5281/zenodo.25083194)
+- [World-model dataset v1.0.0](https://doi.org/10.5281/zenodo.21829193)
 - [Frozen research release](https://github.com/VyomKulshrestha/Ferrum-OS/releases/tag/world-model-study-v1.0.0)
+
+When a paper is added, update `research.html`, `public/research.md`, `public/llms.txt`, `public/llms-full.txt`, `public/index.md`, `public/what-is-ferrumos.md`, the home page JSON-LD and `PAPER_DOIS` in `tests/site.test.mjs`.
 
 ## License
 

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070806" />
+    <meta name="description" content="What FerrumOS is: an open-source Rust research operating system where an AI agent runs in Ring 3 under kernel authority. Not Ferrum Health or other Ferrum products." />
+    <meta name="author" content="Vyom Kulshrestha" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <link rel="canonical" href="https://ferrum-os.vercel.app/faq" />
+    <link rel="alternate" type="text/markdown" href="/faq.md" title="FerrumOS FAQ in Markdown" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="FerrumOS LLM summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/page.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="FerrumOS" />
+    <meta property="og:title" content="What is FerrumOS? Questions and answers" />
+    <meta property="og:description" content="FerrumOS is an open-source Rust research OS by Vyom Kulshrestha. What it is, what it is not, how to run it and which papers describe it." />
+    <meta property="og:url" content="https://ferrum-os.vercel.app/faq" />
+    <meta property="og:image" content="https://ferrum-os.vercel.app/og-ferrumos.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="FerrumOS black-iron kernel forge with ember and cyan verification light" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="What is FerrumOS? Questions and answers" />
+    <meta name="twitter:description" content="An open-source Rust research OS where an AI agent runs in Ring 3 and the kernel decides what it may do." />
+    <meta name="twitter:image" content="https://ferrum-os.vercel.app/og-ferrumos.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "FAQPage",
+            "@id": "https://ferrum-os.vercel.app/faq#faq",
+            "url": "https://ferrum-os.vercel.app/faq",
+            "name": "FerrumOS FAQ: what FerrumOS is and what it is not",
+            "inLanguage": "en-US",
+            "datePublished": "2026-12-17",
+            "dateModified": "2026-12-17",
+            "isPartOf": {
+              "@id": "https://ferrum-os.vercel.app/#website"
+            },
+            "about": {
+              "@id": "https://ferrum-os.vercel.app/#software"
+            },
+            "author": {
+              "@id": "https://ferrum-os.vercel.app/#author"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is FerrumOS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "FerrumOS is an open-source research operating system written in Rust for x86-64. An AI agent runs in Ring 3 as a user process, and the kernel decides through capability checks, permission tiers, operator confirmation and deterministic policy what that agent may do. It is built and published by Vyom Kulshrestha."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is FerrumOS related to Ferrum Health or to other products called Ferrum OS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. FerrumOS is not Ferrum Health, not the agency software sold as Ferrum OS at getferrum.com, not the operating system at ferrumos.com, and not the construction platform at ferrumprojects.in. The only official sources for FerrumOS are this website, github.com/VyomKulshrestha/Ferrum-OS and the Zenodo records listed on the research page."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who makes FerrumOS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Vyom Kulshrestha, an independent researcher in India (ORCID 0009-0009-1434-7148). One report, the ledger-gate test, is a joint record with Yohonis R. Borders Sr. of RelicTek."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is FerrumOS based on Linux?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. FerrumOS has its own kernel written in Rust, with its own scheduler, memory management, interrupt handling, drivers, ELF loader, Ext2 file system, networking and graphical desktop. It is not a Linux distribution and not an application that runs on Windows or Linux."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where does the AI agent run, and what can it do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The agent service, heliox-daemon, runs in Ring 3 like any other user process. It can request 41 canonical operations, which cross a 61-call system-call interface and fall into five permission tiers: observe, safe, network, modify and destructive. Modify and destructive operations need operator confirmation, and unknown operations fail closed. The full list is in the capability catalog."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can the AI model give itself more permission?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Capability checks, operator confirmation, system-call validation and deterministic policy are separate controls that the model does not hold. A learned prediction can pause or escalate an action, but it cannot grant a capability, skip a confirmation or remove a deterministic warning."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the JEPA world model do, and does it help?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Before an eligible action runs, FerrumOS previews its effect on the operating-system state with a deterministic model and an action-conditioned JEPA model, and the riskier result wins. On the published 500-episode authored fixture, rules plus JEPA reach 81.4% balanced accuracy and rules plus a simple per-action mean reach 81.2%. The papers therefore attribute the safety result to deterministic authority, not to the learned model."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I download and run FerrumOS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, from source. The v0.1.1 release on GitHub has source archives but no prebuilt disk image, so you build the kernel and boot it in QEMU with the build instructions. Support is scoped to the documented QEMU and Bochs profile, not to arbitrary PCs."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is FerrumOS ready for production use, robots or medical devices?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. FerrumOS is a research operating system. Its physical-control results come from deterministic simulators with actuators disabled or from offline analysis of public recordings, and its neural results use synthetic or recorded signals. It makes no production, formal-safety, certification, real-robot, live-EEG or medical claim."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which papers describe FerrumOS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Five open-access papers on Zenodo: When Agents Control the Kernel (DOI 10.5281/zenodo.24189855), Learned Caution, Deterministic Authority (10.5281/zenodo.22092356), Prediction Is Not Permission (10.5281/zenodo.24189826), The Operator in the Loop (10.5281/zenodo.24405606) and the Ferrum and RelicTek ledger-gate report (10.5281/zenodo.25083194). The research page summarizes each one and lists the datasets."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I cite FerrumOS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cite the software through CITATION.cff in the repository, and cite each paper or dataset through its own DOI. The citation guide lists every record."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What license does FerrumOS use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The FerrumOS code and datasets are MIT licensed. The papers are published under CC BY 4.0."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the latest version?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The latest tagged software release is v0.1.1, from 27 July 2026. The main branch contains newer research work, so the machine-readable snapshots on this site name the exact source commit they describe."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is FerrumOS related to Heliox OS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Heliox OS at helioxos.dev is a separate desktop application by the same author; it is not FerrumOS. Inside FerrumOS, the agent service that runs in Ring 3 is named heliox-daemon, and its chat panel is the Heliox Assistant."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://ferrum-os.vercel.app/#software",
+            "name": "FerrumOS",
+            "alternateName": [
+              "Ferrum OS",
+              "Ferrum-OS"
+            ],
+            "url": "https://ferrum-os.vercel.app/",
+            "applicationCategory": "OperatingSystem",
+            "operatingSystem": "Bare-metal x86-64; documented QEMU/Bochs profile",
+            "disambiguatingDescription": "FerrumOS, also written Ferrum OS or Ferrum-OS, is the open-source Rust research operating system by Vyom Kulshrestha. It is not Ferrum Health, not the Ferrum OS agency software at getferrum.com, not the operating system at ferrumos.com, and not any other product named Ferrum.",
+            "author": {
+              "@id": "https://ferrum-os.vercel.app/#author"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://ferrum-os.vercel.app/#author",
+            "name": "Vyom Kulshrestha",
+            "url": "https://github.com/VyomKulshrestha",
+            "sameAs": [
+              "https://orcid.org/0009-0009-1434-7148",
+              "https://github.com/VyomKulshrestha",
+              "https://www.linkedin.com/in/vyomkulshrestha/",
+              "https://zenodo.org/search?q=creators.orcid%3A0009-0009-1434-7148"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "FerrumOS",
+                "item": "https://ferrum-os.vercel.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "FAQ",
+                "item": "https://ferrum-os.vercel.app/faq"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <title>What is FerrumOS? FAQ for the Rust research OS</title>
+  </head>
+  <body>
+    <nav class="page-nav" aria-label="Page navigation">
+      <a href="/">Ferrum<span>OS</span></a>
+      <div><a href="/proof">Evidence</a><a href="/research">Research</a><a href="/research#papers">Papers</a><a href="https://github.com/VyomKulshrestha/Ferrum-OS">Source ↗</a></div>
+    </nav>
+    <main class="page-shell">
+      <header class="page-hero">
+        <div>
+          <p class="eyebrow">FAQ / identity</p>
+          <h1>What is FerrumOS?</h1>
+          <p class="updated">Updated <time datetime="2026-12-17">17 December 2026</time> by <a href="https://orcid.org/0009-0009-1434-7148" rel="author">Vyom Kulshrestha</a></p>
+        </div>
+        <p class="hero-intro"><strong>FerrumOS is an open-source research operating system in which an AI agent runs in Ring 3 and the kernel decides what it may do.</strong> This page answers the questions people ask about it, with links to the sources.</p>
+      </header>
+
+      <section class="evidence-section" id="what-is-ferrumos" aria-labelledby="what-title">
+        <div><p class="section-label">Definition</p><h2 id="what-title">FerrumOS in two paragraphs.</h2></div>
+        <div>
+          <p class="body-copy">FerrumOS is an open-source research operating system by Vyom Kulshrestha, an independent researcher in India. It boots its own Rust kernel on x86-64 and runs a graphical Ring-3 userland. An AI agent runs there as an ordinary user process, and every effect it wants crosses the kernel's system-call boundary, where capability checks, five permission tiers, operator confirmation and deterministic policy decide what happens. A learned world model previews the consequences of an action and can add caution, but it can never grant authority.</p>
+          <p class="body-copy">The project publishes its code under the MIT license on <a href="https://github.com/VyomKulshrestha/Ferrum-OS">GitHub</a> and its papers and datasets on Zenodo with DOIs. The latest tagged release is v0.1.1, tested on a documented QEMU and Bochs emulator profile. It is research software, not a production operating system.</p>
+        </div>
+      </section>
+
+      <section class="evidence-section" id="not-these" aria-labelledby="not-title">
+        <div><p class="section-label">Name disambiguation</p><h2 id="not-title">Other things called Ferrum.</h2></div>
+        <div>
+          <p class="body-copy">Several unrelated products share the name. FerrumOS has no connection to any of them:</p>
+          <ul class="source-list">
+            <li><strong>Ferrum Health</strong> (ferrumhealth.com): a clinical AI governance platform for hospitals and health systems.</li>
+            <li><strong>Ferrum OS</strong> (getferrum.com): CRM and operations software for marketing agencies.</li>
+            <li><strong>Ferrum OS</strong> (ferrumos.com): a separate operating system project that describes itself as built in a language called Ferrum.</li>
+            <li><strong>Ferrum OS</strong> (ferrumprojects.in): a construction intelligence platform.</li>
+            <li><strong>Other Ferrum names</strong>: Ferrum College, Ferrum Audio, Ferrum AG, the Ferrumos creature from Monster Hunter fan wikis, and ferrum, the Latin word for iron.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="evidence-section" id="questions" aria-labelledby="questions-title">
+        <div><p class="section-label">Questions</p><h2 id="questions-title">Common questions.</h2></div>
+        <div class="faq-list">
+          <article class="faq-item" id="q1">
+            <h3>What is FerrumOS?</h3>
+            <p>FerrumOS is an open-source research operating system written in Rust for x86-64. An AI agent runs in Ring 3 as a user process, and the kernel decides through capability checks, permission tiers, operator confirmation and deterministic policy what that agent may do. It is built and published by Vyom Kulshrestha.</p>
+          </article>
+          <article class="faq-item" id="q2">
+            <h3>Is FerrumOS related to Ferrum Health or to other products called Ferrum OS?</h3>
+            <p>No. FerrumOS is not Ferrum Health, not the agency software sold as Ferrum OS at getferrum.com, not the operating system at ferrumos.com, and not the construction platform at ferrumprojects.in. The only official sources for FerrumOS are this website, <a href="https://github.com/VyomKulshrestha/Ferrum-OS">github.com/VyomKulshrestha/Ferrum-OS</a> and the Zenodo records listed on the <a href="/research#papers">research page</a>.</p>
+          </article>
+          <article class="faq-item" id="q3">
+            <h3>Who makes FerrumOS?</h3>
+            <p>Vyom Kulshrestha, an independent researcher in India (ORCID <a href="https://orcid.org/0009-0009-1434-7148">0009-0009-1434-7148</a>). One report, the ledger-gate test, is a joint record with Yohonis R. Borders Sr. of RelicTek.</p>
+          </article>
+          <article class="faq-item" id="q4">
+            <h3>Is FerrumOS based on Linux?</h3>
+            <p>No. FerrumOS has its own kernel written in Rust, with its own scheduler, memory management, interrupt handling, drivers, ELF loader, Ext2 file system, networking and graphical desktop. It is not a Linux distribution and not an application that runs on Windows or Linux.</p>
+          </article>
+          <article class="faq-item" id="q5">
+            <h3>Where does the AI agent run, and what can it do?</h3>
+            <p>The agent service, heliox-daemon, runs in Ring 3 like any other user process. It can request 41 canonical operations, which cross a 61-call system-call interface and fall into five permission tiers: observe, safe, network, modify and destructive. Modify and destructive operations need operator confirmation, and unknown operations fail closed. The full list is in the <a href="/capabilities.json">capability catalog</a>.</p>
+          </article>
+          <article class="faq-item" id="q6">
+            <h3>Can the AI model give itself more permission?</h3>
+            <p>No. Capability checks, operator confirmation, system-call validation and deterministic policy are separate controls that the model does not hold. A learned prediction can pause or escalate an action, but it cannot grant a capability, skip a confirmation or remove a deterministic warning.</p>
+          </article>
+          <article class="faq-item" id="q7">
+            <h3>What does the JEPA world model do, and does it help?</h3>
+            <p>Before an eligible action runs, FerrumOS previews its effect on the operating-system state with a deterministic model and an action-conditioned JEPA model, and the riskier result wins. On the published 500-episode authored fixture, rules plus JEPA reach 81.4% balanced accuracy and rules plus a simple per-action mean reach 81.2%. The papers therefore attribute the safety result to deterministic authority, not to the learned model.</p>
+          </article>
+          <article class="faq-item" id="q8">
+            <h3>Can I download and run FerrumOS?</h3>
+            <p>Yes, from source. The v0.1.1 release on GitHub has source archives but no prebuilt disk image, so you build the kernel and boot it in QEMU with the <a href="https://github.com/VyomKulshrestha/Ferrum-OS#build">build instructions</a>. Support is scoped to the documented QEMU and Bochs profile, not to arbitrary PCs.</p>
+          </article>
+          <article class="faq-item" id="q9">
+            <h3>Is FerrumOS ready for production use, robots or medical devices?</h3>
+            <p>No. FerrumOS is a research operating system. Its physical-control results come from deterministic simulators with actuators disabled or from offline analysis of public recordings, and its neural results use synthetic or recorded signals. It makes no production, formal-safety, certification, real-robot, live-EEG or medical claim.</p>
+          </article>
+          <article class="faq-item" id="q10">
+            <h3>Which papers describe FerrumOS?</h3>
+            <p>Five open-access papers on Zenodo: When Agents Control the Kernel (DOI <a href="https://doi.org/10.5281/zenodo.24189855">10.5281/zenodo.24189855</a>), Learned Caution, Deterministic Authority (<a href="https://doi.org/10.5281/zenodo.22092356">10.5281/zenodo.22092356</a>), Prediction Is Not Permission (<a href="https://doi.org/10.5281/zenodo.24189826">10.5281/zenodo.24189826</a>), The Operator in the Loop (<a href="https://doi.org/10.5281/zenodo.24405606">10.5281/zenodo.24405606</a>) and the Ferrum and RelicTek ledger-gate report (<a href="https://doi.org/10.5281/zenodo.25083194">10.5281/zenodo.25083194</a>). The <a href="/research#papers">research page</a> summarizes each one and lists the datasets.</p>
+          </article>
+          <article class="faq-item" id="q11">
+            <h3>How do I cite FerrumOS?</h3>
+            <p>Cite the software through <a href="https://github.com/VyomKulshrestha/Ferrum-OS/blob/main/CITATION.cff">CITATION.cff</a> in the repository, and cite each paper or dataset through its own DOI. The <a href="https://github.com/VyomKulshrestha/Ferrum-OS/blob/main/docs/CITATION.md">citation guide</a> lists every record.</p>
+          </article>
+          <article class="faq-item" id="q12">
+            <h3>What license does FerrumOS use?</h3>
+            <p>The FerrumOS code and datasets are MIT licensed. The papers are published under CC BY 4.0.</p>
+          </article>
+          <article class="faq-item" id="q13">
+            <h3>What is the latest version?</h3>
+            <p>The latest tagged software release is v0.1.1, from 27 July 2026. The main branch contains newer research work, so the machine-readable snapshots on this site name the exact source commit they describe.</p>
+          </article>
+          <article class="faq-item" id="q14">
+            <h3>How is FerrumOS related to Heliox OS?</h3>
+            <p>Heliox OS at helioxos.dev is a separate desktop application by the same author; it is not FerrumOS. Inside FerrumOS, the agent service that runs in Ring 3 is named heliox-daemon, and its chat panel is the Heliox Assistant.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="cta-panel"><h2>Read the source. Check the claims.</h2><a class="cta-button" href="https://github.com/VyomKulshrestha/Ferrum-OS">FerrumOS on GitHub ↗</a></div>
+    </main>
+  </body>
+</html>

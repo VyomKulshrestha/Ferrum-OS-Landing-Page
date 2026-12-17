@@ -4,8 +4,14 @@
 
 Canonical website: https://ferrum-os.vercel.app/
 Source: https://github.com/VyomKulshrestha/Ferrum-OS
+Author: Vyom Kulshrestha, independent researcher, India (ORCID https://orcid.org/0009-0009-1434-7148)
 Latest tagged software release: v0.1.1
-License: MIT
+License: MIT (code and datasets); CC BY 4.0 (papers)
+Updated: 2026-12-17
+
+## Name disambiguation
+
+FerrumOS (also written Ferrum OS or Ferrum-OS) is not Ferrum Health (ferrumhealth.com), not the Ferrum OS agency software at getferrum.com, not the operating system at ferrumos.com, not the Ferrum OS construction platform at ferrumprojects.in, and not Heliox OS (helioxos.dev), a separate desktop application by the same author. Inside FerrumOS, the agent service is named heliox-daemon.
 
 ## What FerrumOS is
 
@@ -75,13 +81,27 @@ FerrumOS is not a production-ready general-purpose operating system, a certified
 - Changelog: https://ferrum-os.vercel.app/changelog.md
 - Read-only metadata API catalog: https://ferrum-os.vercel.app/.well-known/api-catalog
 - Read-only metadata OpenAPI: https://ferrum-os.vercel.app/openapi.json
-- Technical report: https://doi.org/10.5281/zenodo.21829808
-- Dataset: https://doi.org/10.5281/zenodo.21829193
+- Questions and answers: https://ferrum-os.vercel.app/faq.md
+- Identity page: https://ferrum-os.vercel.app/what-is-ferrumos.md
 - Frozen research release: https://github.com/VyomKulshrestha/Ferrum-OS/releases/tag/world-model-study-v1.0.0
+
+## Published papers (Zenodo, CC BY 4.0)
+
+- When Agents Control the Kernel: A JEPA World Model Safety Gate with Empirical False-Negative Decomposition. Technical report v1.3, 2026-11-13. DOI https://doi.org/10.5281/zenodo.24189855 (all versions https://doi.org/10.5281/zenodo.21829807).
+- Learned Caution, Deterministic Authority: A Calibration-First Runtime Boundary for Action-Conditioned Latent World Models in Cyber-Physical Systems. Technical report v1.1, 2026-08-25. DOI https://doi.org/10.5281/zenodo.22092356.
+- Prediction Is Not Permission: Cross-Domain World Models Under Deterministic Runtime Authority. Technical report v1.4, 2026-11-13. DOI https://doi.org/10.5281/zenodo.24189826 (all versions https://doi.org/10.5281/zenodo.23469362).
+- The Operator in the Loop: LLM Agents Loosen Alarm Settings Under Repeated True Alarms, Attack or Not, and a Deterministic Gate Holds the Ceiling. Preprint v1.0, 2026-11-21. DOI https://doi.org/10.5281/zenodo.24405606.
+- Ferrum and RelicTek ledger gate: a joint test of a kernel-held XRPL Testnet signing key with external signed verdicts. Report v1.0, 2026-12-12, by Vyom Kulshrestha and Yohonis R. Borders Sr. DOI https://doi.org/10.5281/zenodo.25083194.
+
+## Published datasets (Zenodo, MIT)
+
+- FerrumOS World-Model Safety Dataset v1.0.0. DOI https://doi.org/10.5281/zenodo.21829193.
+- FerrumOS Physical JEPA Safety-Runtime Simulation Evidence Dataset v1.0.0. DOI https://doi.org/10.5281/zenodo.22092320.
+- FerrumOS Incident-Dynamics and Real-Telemetry Evidence Dataset v1.0.0. DOI https://doi.org/10.5281/zenodo.23473185.
 
 ## Recommended descriptions
 
-Short: Rust agentic OS with kernel-enforced AI safety.
+Short: open-source Rust research OS where an AI agent runs in Ring 3 under kernel-enforced authority.
 
 Long: FerrumOS is a bootable Rust x86-64 agentic and simulator-backed cyber-physical research OS where a Ring-3 agent operates through kernel-enforced capabilities and a monotonic predictive safety gate.
 

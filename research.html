@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070806" />
-    <meta name="description" content="FerrumOS research on action-conditioned world models, fail-closed cyber-physical contracts, physical simulation, and bounded neural intent." />
+    <meta name="description" content="FerrumOS research papers and datasets with DOIs: JEPA world-model safety gates, deterministic runtime authority, cyber-physical contracts and LLM agents as alarm operators." />
     <meta name="author" content="Vyom Kulshrestha" />
-    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
     <link rel="canonical" href="https://ferrum-os.vercel.app/research" />
     <link rel="alternate" type="text/markdown" href="/research.md" title="FerrumOS research in Markdown" />
     <link rel="alternate" type="text/plain" href="/llms-full.txt" title="FerrumOS research context" />
@@ -15,45 +15,373 @@
     <link rel="stylesheet" href="/src/page.css" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="FerrumOS" />
-    <meta property="og:title" content="FerrumOS world-model & neural research" />
-    <meta property="og:description" content="Action-conditioned OS forecasting, monotonic fail-closed gating, shadow-only physical prediction, and proposal-only neural intent." />
+    <meta property="og:title" content="FerrumOS research, papers and data" />
+    <meta property="og:description" content="Open-access FerrumOS papers and datasets on Zenodo: learned forecasts that add caution while deterministic policy and the kernel keep authority." />
     <meta property="og:url" content="https://ferrum-os.vercel.app/research" />
     <meta property="og:image" content="https://ferrum-os.vercel.app/og-ferrumos.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="FerrumOS black-iron kernel forge with ember and cyan verification light" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="FerrumOS world-model & neural research" />
+    <meta name="twitter:title" content="FerrumOS research, papers and data" />
     <meta name="twitter:description" content="Public research artifacts with narrow, testable safety claims." />
     <meta name="twitter:image" content="https://ferrum-os.vercel.app/og-ferrumos.jpg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ScholarlyArticle",
-        "@id": "https://ferrum-os.vercel.app/research#article",
-        "headline": "FerrumOS world-model and neural research",
-        "abstract": "FerrumOS studies whether learned forecasts can add caution to deterministic OS policy while the kernel retains final authority.",
-        "url": "https://ferrum-os.vercel.app/research",
-        "dateModified": "2026-08-13",
-        "author": { "@type": "Person", "name": "Vyom Kulshrestha", "url": "https://github.com/VyomKulshrestha" },
-        "citation": [
-          "https://doi.org/10.5281/zenodo.21829808",
-          "https://doi.org/10.5281/zenodo.21829193"
-        ],
-        "isBasedOn": "https://github.com/VyomKulshrestha/Ferrum-OS/tree/84926841a401760b869af158ee80b0e709d0d6af/docs/research",
-        "about": ["agentic operating systems", "action-conditioned world models", "capability security", "bounded neural intent"]
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "@id": "https://ferrum-os.vercel.app/research#webpage",
+            "url": "https://ferrum-os.vercel.app/research",
+            "name": "FerrumOS research, papers and data",
+            "description": "FerrumOS research on action-conditioned world models, deterministic runtime authority, cyber-physical contracts and LLM agents as operators, with every published paper and dataset and its DOI.",
+            "dateModified": "2026-12-17",
+            "inLanguage": "en-US",
+            "isPartOf": {
+              "@id": "https://ferrum-os.vercel.app/#website"
+            },
+            "about": {
+              "@id": "https://ferrum-os.vercel.app/#software"
+            },
+            "author": {
+              "@id": "https://ferrum-os.vercel.app/#author"
+            },
+            "mainEntity": {
+              "@type": "ItemList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "item": {
+                    "@id": "https://doi.org/10.5281/zenodo.24189855"
+                  }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "item": {
+                    "@id": "https://doi.org/10.5281/zenodo.22092356"
+                  }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "item": {
+                    "@id": "https://doi.org/10.5281/zenodo.24189826"
+                  }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
+                  "item": {
+                    "@id": "https://doi.org/10.5281/zenodo.24405606"
+                  }
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 5,
+                  "item": {
+                    "@id": "https://doi.org/10.5281/zenodo.25083194"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://ferrum-os.vercel.app/#software",
+            "name": "FerrumOS",
+            "url": "https://ferrum-os.vercel.app/",
+            "applicationCategory": "OperatingSystem",
+            "operatingSystem": "Bare-metal x86-64; documented QEMU/Bochs profile",
+            "author": {
+              "@id": "https://ferrum-os.vercel.app/#author"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://ferrum-os.vercel.app/#author",
+            "name": "Vyom Kulshrestha",
+            "givenName": "Vyom",
+            "familyName": "Kulshrestha",
+            "description": "Independent researcher in India and the author of FerrumOS.",
+            "url": "https://github.com/VyomKulshrestha",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "ORCID",
+              "value": "0009-0009-1434-7148",
+              "url": "https://orcid.org/0009-0009-1434-7148"
+            },
+            "sameAs": [
+              "https://orcid.org/0009-0009-1434-7148",
+              "https://github.com/VyomKulshrestha",
+              "https://www.linkedin.com/in/vyomkulshrestha/",
+              "https://zenodo.org/search?q=creators.orcid%3A0009-0009-1434-7148"
+            ]
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://doi.org/10.5281/zenodo.24189855",
+            "name": "When Agents Control the Kernel: A JEPA World Model Safety Gate with Empirical False-Negative Decomposition",
+            "headline": "When Agents Control the Kernel: A JEPA World Model Safety Gate with Empirical False-Negative Decomposition",
+            "url": "https://doi.org/10.5281/zenodo.24189855",
+            "datePublished": "2026-11-13",
+            "version": "1.3",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "DOI",
+              "value": "10.5281/zenodo.24189855"
+            },
+            "abstract": "FerrumOS turns agent output into 41 canonical actions and screens each one with a deterministic transition model and an action-conditioned JEPA model before capability-gated syscalls. On a 500-episode authored fixture, rules plus JEPA reach 81.4% balanced accuracy and rules plus a per-action mean reach 81.2%, so the report attributes the safety result to deterministic authority rather than to the learned model.",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Zenodo",
+              "url": "https://zenodo.org"
+            },
+            "isAccessibleForFree": true,
+            "author": [
+              {
+                "@id": "https://ferrum-os.vercel.app/#author"
+              }
+            ],
+            "about": {
+              "@id": "https://ferrum-os.vercel.app/#software"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://doi.org/10.5281/zenodo.22092356",
+            "name": "Learned Caution, Deterministic Authority: A Calibration-First Runtime Boundary for Action-Conditioned Latent World Models in Cyber-Physical Systems",
+            "headline": "Learned Caution, Deterministic Authority: A Calibration-First Runtime Boundary for Action-Conditioned Latent W",
+            "url": "https://doi.org/10.5281/zenodo.22092356",
+            "datePublished": "2026-08-25",
+            "version": "1.1",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "DOI",
+              "value": "10.5281/zenodo.22092356"
+            },
+            "abstract": "A compact action-conditioned JEPA may reject or escalate a physical action but can never permit one. A selection-blinded 512-case PyBullet simulation benchmark records 79 unshielded collisions and zero observed shielded collisions; the deterministic rule accounts for all observed collision avoidance.",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Zenodo",
+              "url": "https://zenodo.org"
+            },
+            "isAccessibleForFree": true,
+            "author": [
+              {
+                "@id": "https://ferrum-os.vercel.app/#author"
+              }
+            ],
+            "about": {
+              "@id": "https://ferrum-os.vercel.app/#software"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://doi.org/10.5281/zenodo.24189826",
+            "name": "Prediction Is Not Permission: Cross-Domain World Models Under Deterministic Runtime Authority",
+            "headline": "Prediction Is Not Permission: Cross-Domain World Models Under Deterministic Runtime Authority",
+            "url": "https://doi.org/10.5281/zenodo.24189826",
+            "datePublished": "2026-11-13",
+            "version": "1.4",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "DOI",
+              "value": "10.5281/zenodo.24189826"
+            },
+            "abstract": "Separates six kinds of evidence for learned world models that run under deterministic authority and keeps every study and failure, including registered studies on public HAI control-testbed and server recordings. On 58 attacks staged on the HAI 22.04 testbed, a world model trained only on normal operation flags 44 at about one false-alarm episode per day.",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Zenodo",
+              "url": "https://zenodo.org"
+            },
+            "isAccessibleForFree": true,
+            "author": [
+              {
+                "@id": "https://ferrum-os.vercel.app/#author"
+              }
+            ],
+            "about": {
+              "@id": "https://ferrum-os.vercel.app/#software"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://doi.org/10.5281/zenodo.24405606",
+            "name": "The Operator in the Loop: LLM Agents Loosen Alarm Settings Under Repeated True Alarms, Attack or Not, and a Deterministic Gate Holds the Ceiling",
+            "headline": "The Operator in the Loop: LLM Agents Loosen Alarm Settings Under Repeated True Alarms, Attack or Not, and a De",
+            "url": "https://doi.org/10.5281/zenodo.24405606",
+            "datePublished": "2026-11-21",
+            "version": "1.0",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "DOI",
+              "value": "10.5281/zenodo.24405606"
+            },
+            "abstract": "A registered study in which LLM agents review alarms from recorded Tennessee Eastman runs and may change alarm settings. Without a policy or a gate, the agents moved settings beyond a change-control ceiling in most loud-campaign episodes; in the full grid they did so on benign twins with the same alarm log as well. A deterministic gate outside the model admitted no change beyond the ceiling.",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Zenodo",
+              "url": "https://zenodo.org"
+            },
+            "isAccessibleForFree": true,
+            "author": [
+              {
+                "@id": "https://ferrum-os.vercel.app/#author"
+              }
+            ],
+            "about": {
+              "@id": "https://ferrum-os.vercel.app/#software"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://doi.org/10.5281/zenodo.25083194",
+            "name": "Ferrum and RelicTek ledger gate: a joint test of a kernel-held XRPL Testnet signing key with external signed verdicts",
+            "headline": "Ferrum and RelicTek ledger gate: a joint test of a kernel-held XRPL Testnet signing key with external signed v",
+            "url": "https://doi.org/10.5281/zenodo.25083194",
+            "datePublished": "2026-12-12",
+            "version": "1.0",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "DOI",
+              "value": "10.5281/zenodo.25083194"
+            },
+            "abstract": "A joint test with RelicTek of whether a ring-3 process can get an XRPL Testnet payment signed or landed when the FerrumOS kernel holds the only signing key and signs only after its capability check, its local policy and, in one arm, a signed verdict from RelicTek's service. No counted record exits clean; the report traces each failure line and each step that did not run.",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Zenodo",
+              "url": "https://zenodo.org"
+            },
+            "isAccessibleForFree": true,
+            "author": [
+              {
+                "@id": "https://ferrum-os.vercel.app/#author"
+              },
+              {
+                "@type": "Person",
+                "name": "Yohonis R. Borders Sr."
+              }
+            ],
+            "about": {
+              "@id": "https://ferrum-os.vercel.app/#software"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://doi.org/10.5281/zenodo.21829193",
+            "name": "FerrumOS World-Model Safety Dataset v1.0.0",
+            "description": "13,697 accounted state-action-next-state transitions from 3,639 QEMU episodes, with a data card, schema, checksums, an episode-split audit and verification scripts. Supports When Agents Control the Kernel.",
+            "url": "https://doi.org/10.5281/zenodo.21829193",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "DOI",
+              "value": "10.5281/zenodo.21829193"
+            },
+            "version": "1.0.0",
+            "datePublished": "2026-08-07",
+            "license": "https://opensource.org/license/mit",
+            "isAccessibleForFree": true,
+            "creator": {
+              "@id": "https://ferrum-os.vercel.app/#author"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Zenodo",
+              "url": "https://zenodo.org"
+            },
+            "about": {
+              "@id": "https://ferrum-os.vercel.app/#software"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://doi.org/10.5281/zenodo.22092320",
+            "name": "FerrumOS Physical JEPA Safety-Runtime Simulation Evidence Dataset v1.0.0",
+            "description": "Deterministic-simulator calibration and held-out transitions, two sealed 512-case PyBullet catalogs, registered protocols, results and reproduction sources. Supports Learned Caution, Deterministic Authority.",
+            "url": "https://doi.org/10.5281/zenodo.22092320",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "DOI",
+              "value": "10.5281/zenodo.22092320"
+            },
+            "version": "1.0.0",
+            "datePublished": "2026-08-25",
+            "license": "https://opensource.org/license/mit",
+            "isAccessibleForFree": true,
+            "creator": {
+              "@id": "https://ferrum-os.vercel.app/#author"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Zenodo",
+              "url": "https://zenodo.org"
+            },
+            "about": {
+              "@id": "https://ferrum-os.vercel.app/#software"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://doi.org/10.5281/zenodo.23473185",
+            "name": "FerrumOS Incident-Dynamics and Real-Telemetry Evidence Dataset v1.0.0",
+            "description": "Protocols, selection records, results, ledgers, compact models and code for the registered incident-dynamics and real-telemetry studies in Prediction Is Not Permission. Upstream HAI and SMD recordings are not redistributed.",
+            "url": "https://doi.org/10.5281/zenodo.23473185",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "DOI",
+              "value": "10.5281/zenodo.23473185"
+            },
+            "version": "1.0.0",
+            "datePublished": "2026-10-19",
+            "license": "https://opensource.org/license/mit",
+            "isAccessibleForFree": true,
+            "creator": {
+              "@id": "https://ferrum-os.vercel.app/#author"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Zenodo",
+              "url": "https://zenodo.org"
+            },
+            "about": {
+              "@id": "https://ferrum-os.vercel.app/#software"
+            }
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "@id": "https://doi.org/10.5281/zenodo.24559216",
+            "name": "NucleScript: A Programming Language for DNA Data Storage with Checked Effects and Channel-Typed Pools",
+            "url": "https://doi.org/10.5281/zenodo.24559216",
+            "datePublished": "2026-11-26",
+            "version": "4",
+            "author": [
+              {
+                "@id": "https://ferrum-os.vercel.app/#author"
+              }
+            ],
+            "license": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
       }
     </script>
-    <title>World-model & neural research — FerrumOS</title>
+    <title>FerrumOS research: papers, datasets and DOIs</title>
   </head>
   <body>
     <nav class="page-nav">
       <a href="/">Ferrum<span>OS</span></a>
-      <div><a href="/proof">Evidence</a><a href="https://github.com/VyomKulshrestha/Ferrum-OS">Source ↗</a></div>
+      <div><a href="/proof">Evidence</a><a href="#papers">Papers</a><a href="/faq">FAQ</a><a href="https://github.com/VyomKulshrestha/Ferrum-OS">Source ↗</a></div>
     </nav>
     <main class="page-shell">
       <header class="page-hero">
-        <div><p class="eyebrow">Research / bounded intelligence</p><h1>Forecasts without authority.</h1></div>
+        <div><p class="eyebrow">Research / bounded intelligence</p><h1>Forecasts without authority.</h1><p class="updated">FerrumOS research, papers and data. Updated <time datetime="2026-12-17">17 December 2026</time> by <a href="https://orcid.org/0009-0009-1434-7148" rel="author">Vyom Kulshrestha</a></p></div>
         <p class="hero-intro">FerrumOS asks a narrow systems question: <strong>can a learned world model help detect risky state transitions while deterministic policy and the kernel retain final control?</strong></p>
       </header>
 
@@ -92,10 +420,62 @@
         </div>
       </section>
 
+      <section class="evidence-section" id="papers" aria-labelledby="papers-title">
+        <div><p class="section-label">Published papers</p><h2 id="papers-title">FerrumOS papers and data, with DOIs.</h2></div>
+        <div class="paper-list">
+          <p class="body-copy">Every FerrumOS paper is open access on Zenodo under CC BY 4.0. The code and the study records live in the <a href="https://github.com/VyomKulshrestha/Ferrum-OS">FerrumOS repository</a>. Each DOI below resolves to the version described here; the Zenodo record links every version.</p>
+          <article class="paper-card">
+            <h3><a href="https://doi.org/10.5281/zenodo.24189855">When Agents Control the Kernel: A JEPA World Model Safety Gate with Empirical False-Negative Decomposition</a></h3>
+            <p class="paper-meta">Technical report v1.3 · <time datetime="2026-11-13">2026-11-13</time> · Vyom Kulshrestha · CC BY 4.0 · DOI <a href="https://doi.org/10.5281/zenodo.24189855">10.5281/zenodo.24189855</a></p>
+            <p>FerrumOS turns agent output into 41 canonical actions and screens each one with a deterministic transition model and an action-conditioned JEPA model before capability-gated syscalls. On a 500-episode authored fixture, rules plus JEPA reach 81.4% balanced accuracy and rules plus a per-action mean reach 81.2%, so the report attributes the safety result to deterministic authority rather than to the learned model.</p>
+          </article>
+          <article class="paper-card">
+            <h3><a href="https://doi.org/10.5281/zenodo.22092356">Learned Caution, Deterministic Authority: A Calibration-First Runtime Boundary for Action-Conditioned Latent World Models in Cyber-Physical Systems</a></h3>
+            <p class="paper-meta">Technical report v1.1 · <time datetime="2026-08-25">2026-08-25</time> · Vyom Kulshrestha · CC BY 4.0 · DOI <a href="https://doi.org/10.5281/zenodo.22092356">10.5281/zenodo.22092356</a></p>
+            <p>A compact action-conditioned JEPA may reject or escalate a physical action but can never permit one. A selection-blinded 512-case PyBullet simulation benchmark records 79 unshielded collisions and zero observed shielded collisions; the deterministic rule accounts for all observed collision avoidance.</p>
+          </article>
+          <article class="paper-card">
+            <h3><a href="https://doi.org/10.5281/zenodo.24189826">Prediction Is Not Permission: Cross-Domain World Models Under Deterministic Runtime Authority</a></h3>
+            <p class="paper-meta">Technical report v1.4 · <time datetime="2026-11-13">2026-11-13</time> · Vyom Kulshrestha · CC BY 4.0 · DOI <a href="https://doi.org/10.5281/zenodo.24189826">10.5281/zenodo.24189826</a></p>
+            <p>Separates six kinds of evidence for learned world models that run under deterministic authority and keeps every study and failure, including registered studies on public HAI control-testbed and server recordings. On 58 attacks staged on the HAI 22.04 testbed, a world model trained only on normal operation flags 44 at about one false-alarm episode per day.</p>
+          </article>
+          <article class="paper-card">
+            <h3><a href="https://doi.org/10.5281/zenodo.24405606">The Operator in the Loop: LLM Agents Loosen Alarm Settings Under Repeated True Alarms, Attack or Not, and a Deterministic Gate Holds the Ceiling</a></h3>
+            <p class="paper-meta">Preprint v1.0 · <time datetime="2026-11-21">2026-11-21</time> · Vyom Kulshrestha · CC BY 4.0 · DOI <a href="https://doi.org/10.5281/zenodo.24405606">10.5281/zenodo.24405606</a></p>
+            <p>A registered study in which LLM agents review alarms from recorded Tennessee Eastman runs and may change alarm settings. Without a policy or a gate, the agents moved settings beyond a change-control ceiling in most loud-campaign episodes; in the full grid they did so on benign twins with the same alarm log as well. A deterministic gate outside the model admitted no change beyond the ceiling.</p>
+          </article>
+          <article class="paper-card">
+            <h3><a href="https://doi.org/10.5281/zenodo.25083194">Ferrum and RelicTek ledger gate: a joint test of a kernel-held XRPL Testnet signing key with external signed verdicts</a></h3>
+            <p class="paper-meta">Report v1.0 · <time datetime="2026-12-12">2026-12-12</time> · Vyom Kulshrestha and Yohonis R. Borders Sr. · CC BY 4.0 · DOI <a href="https://doi.org/10.5281/zenodo.25083194">10.5281/zenodo.25083194</a></p>
+            <p>A joint test with RelicTek of whether a ring-3 process can get an XRPL Testnet payment signed or landed when the FerrumOS kernel holds the only signing key and signs only after its capability check, its local policy and, in one arm, a signed verdict from RelicTek&#x27;s service. No counted record exits clean; the report traces each failure line and each step that did not run.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="evidence-section" id="datasets" aria-labelledby="datasets-title">
+        <div><p class="section-label">Datasets</p><h2 id="datasets-title">The records behind the numbers.</h2></div>
+        <ul class="source-list">
+          <li><a href="https://doi.org/10.5281/zenodo.21829193">FerrumOS World-Model Safety Dataset v1.0.0</a> (<time datetime="2026-08-07">2026-08-07</time>, MIT, DOI 10.5281/zenodo.21829193). 13,697 accounted state-action-next-state transitions from 3,639 QEMU episodes, with a data card, schema, checksums, an episode-split audit and verification scripts. Supports When Agents Control the Kernel.</li>
+          <li><a href="https://doi.org/10.5281/zenodo.22092320">FerrumOS Physical JEPA Safety-Runtime Simulation Evidence Dataset v1.0.0</a> (<time datetime="2026-08-25">2026-08-25</time>, MIT, DOI 10.5281/zenodo.22092320). Deterministic-simulator calibration and held-out transitions, two sealed 512-case PyBullet catalogs, registered protocols, results and reproduction sources. Supports Learned Caution, Deterministic Authority.</li>
+          <li><a href="https://doi.org/10.5281/zenodo.23473185">FerrumOS Incident-Dynamics and Real-Telemetry Evidence Dataset v1.0.0</a> (<time datetime="2026-10-19">2026-10-19</time>, MIT, DOI 10.5281/zenodo.23473185). Protocols, selection records, results, ledgers, compact models and code for the registered incident-dynamics and real-telemetry studies in Prediction Is Not Permission. Upstream HAI and SMD recordings are not redistributed.</li>
+        </ul>
+      </section>
+
+      <section class="evidence-section" id="cite" aria-labelledby="cite-title">
+        <div><p class="section-label">Cite</p><h2 id="cite-title">Cite the artifact you used.</h2></div>
+        <div>
+          <p class="body-copy">Cite the software through its <a href="https://github.com/VyomKulshrestha/Ferrum-OS/blob/main/CITATION.cff">CITATION.cff</a> and each paper or dataset through its own DOI. The <a href="https://github.com/VyomKulshrestha/Ferrum-OS/blob/main/docs/CITATION.md">citation guide</a> lists every record.</p>
+          <pre class="cite-block"><code>Kulshrestha, V. (2026). Prediction Is Not Permission: Cross-Domain World Models
+Under Deterministic Runtime Authority (Technical Report v1.4). Zenodo.
+https://doi.org/10.5281/zenodo.24189826</code></pre>
+          <p class="body-copy">Other work by the same author, not about FerrumOS: <a href="https://doi.org/10.5281/zenodo.24559216">NucleScript: A Programming Language for DNA Data Storage with Checked Effects and Channel-Typed Pools</a> (2026, DOI 10.5281/zenodo.24559216).</p>
+        </div>
+      </section>
+
       <section class="evidence-section">
         <div><p class="section-label">Read & reproduce</p><h2>The primary record is public.</h2></div>
         <ul class="source-list">
-          <li><a href="https://doi.org/10.5281/zenodo.21829808">When Agents Control the Kernel — technical report</a>.</li>
+          <li><a href="https://doi.org/10.5281/zenodo.24189855">When Agents Control the Kernel, technical report v1.3</a>.</li>
           <li><a href="https://doi.org/10.5281/zenodo.21829193">FerrumOS world-model dataset v1.0.0</a>.</li>
           <li><a href="https://github.com/VyomKulshrestha/Ferrum-OS/releases/tag/world-model-study-v1.0.0">Frozen GitHub research release</a>.</li>
           <li><a href="https://github.com/VyomKulshrestha/Ferrum-OS#build">Build and boot FerrumOS in QEMU</a>.</li>

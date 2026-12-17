@@ -8,6 +8,8 @@ const AUTHORITATIVE = [
   'public/llms-full.txt',
   'public/proof.md',
   'public/research.md',
+  'public/faq.md',
+  'public/what-is-ferrumos.md',
   'public/capabilities.json',
   'public/benchmarks.json',
   'public/releases.json',
@@ -51,7 +53,7 @@ export function evaluate(prompt, capture) {
       const url = new URL(citation)
       return url.hostname === 'ferrum-os.vercel.app' ||
         (url.hostname === 'github.com' && url.pathname.startsWith('/VyomKulshrestha/Ferrum-OS')) ||
-        (url.hostname === 'doi.org' && ['10.5281/zenodo.21829808', '10.5281/zenodo.21829193'].some((doi) => url.pathname.includes(doi)))
+        (url.hostname === 'doi.org' && ['10.5281/zenodo.21829808', '10.5281/zenodo.21829193', '10.5281/zenodo.24189855', '10.5281/zenodo.22092356', '10.5281/zenodo.24189826', '10.5281/zenodo.24405606', '10.5281/zenodo.25083194', '10.5281/zenodo.22092320', '10.5281/zenodo.23473185'].some((doi) => url.pathname.includes(doi)))
     } catch {
       return false
     }

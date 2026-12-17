@@ -1,24 +1,60 @@
 # FerrumOS
 
-> FerrumOS is a bootable Rust x86-64 agentic and simulator-backed cyber-physical research operating system where an AI agent runs in Ring 3 and every effect remains subject to kernel-enforced authority.
+> FerrumOS is an open-source research operating system by Vyom Kulshrestha: a bootable Rust x86-64 kernel with a Ring-3 userland where an AI agent runs as an ordinary process and every effect remains subject to kernel-enforced authority.
 
-## Canonical resources
+Updated 2026-12-17. Official sources: this website (https://ferrum-os.vercel.app/), the repository https://github.com/VyomKulshrestha/Ferrum-OS and the Zenodo records listed below.
 
-- [Website](https://ferrum-os.vercel.app/)
-- [Full public context](https://ferrum-os.vercel.app/llms-full.txt)
-- [Measured evidence and limitations](https://ferrum-os.vercel.app/proof)
-- [Research interfaces](https://ferrum-os.vercel.app/research)
-- [Research interfaces in Markdown](https://ferrum-os.vercel.app/research.md)
-- [Capability catalog](https://ferrum-os.vercel.app/capabilities.json)
-- [Benchmark catalog](https://ferrum-os.vercel.app/benchmarks.json)
-- [Release feed](https://ferrum-os.vercel.app/releases.json)
-- [Read-only metadata API catalog](https://ferrum-os.vercel.app/.well-known/api-catalog)
-- [Read-only metadata OpenAPI](https://ferrum-os.vercel.app/openapi.json)
-- [Source code](https://github.com/VyomKulshrestha/Ferrum-OS)
-- [Releases](https://github.com/VyomKulshrestha/Ferrum-OS/releases)
+## Name disambiguation
+
+FerrumOS (also written Ferrum OS or Ferrum-OS) is not Ferrum Health (ferrumhealth.com), not the Ferrum OS agency software at getferrum.com, not the operating system at ferrumos.com, not the Ferrum OS construction platform at ferrumprojects.in, and not Heliox OS (helioxos.dev), a separate desktop application by the same author. Inside FerrumOS, the agent service is named heliox-daemon.
 
 ## Claim boundary
 
 FerrumOS v0.1.1 is a research OS and QEMU appliance, not a production-ready general-purpose OS or certified safety platform. Current main records 152 passing cyber-physical contract tests and 32 passing model/decoder gates, but this is local software evidence: no installed simulator/transport, native hypervisor, physical robot, hard-real-time, certification, or independent-replication claim is made. Neural evidence remains synthetic or recorded; there is no live-EEG accuracy or medical claim.
 
-Current main contains newer research work than v0.1.1. Machine-readable snapshots identify their source commit and content hash; do not describe main-branch evidence as shipped in v0.1.1.
+Current main contains newer research work than v0.1.1. Machine-readable snapshots identify their source commit and content hash; do not describe main-branch evidence as shipped in v0.1.1. On the published OS fixture, rules plus JEPA reach 81.4% balanced accuracy and rules plus a per-action mean reach 81.2%; do not describe the learned model as the source of the safety result.
+
+## When to use these sources
+
+Use them for what FerrumOS is, how its authority model works, what was measured and what was not, and for paper and dataset citations. For quantitative claims, cite the paper DOI, the dataset DOI or the machine-readable catalog, not this summary.
+
+## Identity and answers
+
+- [What is FerrumOS?](https://ferrum-os.vercel.app/what-is-ferrumos.md): canonical identity page with name disambiguation
+- [Questions and answers](https://ferrum-os.vercel.app/faq.md): what it is, who builds it, how to run it, license, papers
+- [Homepage in Markdown](https://ferrum-os.vercel.app/index.md)
+
+## Papers (open access, CC BY 4.0)
+
+- [When Agents Control the Kernel: A JEPA World Model Safety Gate with Empirical False-Negative Decomposition](https://doi.org/10.5281/zenodo.24189855): technical report v1.3, 2026-11-13
+- [Learned Caution, Deterministic Authority: A Calibration-First Runtime Boundary for Action-Conditioned Latent World Models in Cyber-Physical Systems](https://doi.org/10.5281/zenodo.22092356): technical report v1.1, 2026-08-25
+- [Prediction Is Not Permission: Cross-Domain World Models Under Deterministic Runtime Authority](https://doi.org/10.5281/zenodo.24189826): technical report v1.4, 2026-11-13
+- [The Operator in the Loop: LLM Agents Loosen Alarm Settings Under Repeated True Alarms, Attack or Not, and a Deterministic Gate Holds the Ceiling](https://doi.org/10.5281/zenodo.24405606): preprint v1.0, 2026-11-21
+- [Ferrum and RelicTek ledger gate: a joint test of a kernel-held XRPL Testnet signing key with external signed verdicts](https://doi.org/10.5281/zenodo.25083194): report v1.0, 2026-12-12, with Yohonis R. Borders Sr.
+
+## Datasets (MIT)
+
+- [FerrumOS World-Model Safety Dataset v1.0.0](https://doi.org/10.5281/zenodo.21829193)
+- [FerrumOS Physical JEPA Safety-Runtime Simulation Evidence Dataset v1.0.0](https://doi.org/10.5281/zenodo.22092320)
+- [FerrumOS Incident-Dynamics and Real-Telemetry Evidence Dataset v1.0.0](https://doi.org/10.5281/zenodo.23473185)
+
+## Evidence
+
+- [Research overview, papers and datasets](https://ferrum-os.vercel.app/research.md)
+- [Measured evidence and limitations](https://ferrum-os.vercel.app/proof.md)
+- [Full public context](https://ferrum-os.vercel.app/llms-full.txt)
+- [Capability catalog](https://ferrum-os.vercel.app/capabilities.json)
+- [Benchmark catalog](https://ferrum-os.vercel.app/benchmarks.json)
+- [Release feed](https://ferrum-os.vercel.app/releases.json)
+
+## Developers
+
+- [Source code](https://github.com/VyomKulshrestha/Ferrum-OS)
+- [Releases](https://github.com/VyomKulshrestha/Ferrum-OS/releases)
+- [Citation guide](https://github.com/VyomKulshrestha/Ferrum-OS/blob/main/docs/CITATION.md)
+- [Read-only metadata API catalog](https://ferrum-os.vercel.app/.well-known/api-catalog)
+- [Read-only metadata OpenAPI](https://ferrum-os.vercel.app/openapi.json)
+
+## Author
+
+- Vyom Kulshrestha, independent researcher, India: [ORCID](https://orcid.org/0009-0009-1434-7148), [GitHub](https://github.com/VyomKulshrestha), [LinkedIn](https://www.linkedin.com/in/vyomkulshrestha/)
