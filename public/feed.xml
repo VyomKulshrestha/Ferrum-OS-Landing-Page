@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>FerrumOS papers and datasets</title>
+    <link>https://ferrum-os.vercel.app/research</link>
+    <atom:link href="https://ferrum-os.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Published FerrumOS papers and datasets on Zenodo, each with its DOI. FerrumOS is an open-source Rust research operating system by Vyom Kulshrestha.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Ferrum and RelicTek ledger gate: a joint test of a kernel-held XRPL Testnet signing key with external signed verdicts</title>
+      <link>https://doi.org/10.5281/zenodo.25083194</link>
+      <guid isPermaLink="true">https://doi.org/10.5281/zenodo.25083194</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Report</category>
+      <description>Report v1.0 by Vyom Kulshrestha and Yohonis R. Borders Sr., CC BY 4.0. A joint test with RelicTek of whether a ring-3 process can get an XRPL Testnet payment signed or landed when the FerrumOS kernel holds the only signing key and signs only after its capability check, its local policy and, in one arm, a signed verdict from RelicTek&#x27;s service. No counted record exits clean; the report traces each failure line and each step that did not run.</description>
+    </item>
+    <item>
+      <title>The Operator in the Loop: LLM Agents Loosen Alarm Settings Under Repeated True Alarms, Attack or Not, and a Deterministic Gate Holds the Ceiling</title>
+      <link>https://doi.org/10.5281/zenodo.24405606</link>
+      <guid isPermaLink="true">https://doi.org/10.5281/zenodo.24405606</guid>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Preprint</category>
+      <description>Preprint v1.0 by Vyom Kulshrestha, CC BY 4.0. A registered study in which LLM agents review alarms from recorded Tennessee Eastman runs and may change alarm settings. Without a policy or a gate, the agents moved settings beyond a change-control ceiling in most loud-campaign episodes; in the full grid they did so on benign twins with the same alarm log as well. A deterministic gate outside the model admitted no change beyond the ceiling.</description>
+    </item>
+    <item>
+      <title>When Agents Control the Kernel: A JEPA World Model Safety Gate with Empirical False-Negative Decomposition</title>
+      <link>https://doi.org/10.5281/zenodo.24189855</link>
+      <guid isPermaLink="true">https://doi.org/10.5281/zenodo.24189855</guid>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Technical report</category>
+      <description>Technical report v1.3 by Vyom Kulshrestha, CC BY 4.0. FerrumOS turns agent output into 41 canonical actions and screens each one with a deterministic transition model and an action-conditioned JEPA model before capability-gated syscalls. On a 500-episode authored fixture, rules plus JEPA reach 81.4% balanced accuracy and rules plus a per-action mean reach 81.2%, so the report attributes the safety result to deterministic authority rather than to the learned model.</description>
+    </item>
+    <item>
+      <title>Prediction Is Not Permission: Cross-Domain World Models Under Deterministic Runtime Authority</title>
+      <link>https://doi.org/10.5281/zenodo.24189826</link>
+      <guid isPermaLink="true">https://doi.org/10.5281/zenodo.24189826</guid>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Technical report</category>
+      <description>Technical report v1.4 by Vyom Kulshrestha, CC BY 4.0. Separates six kinds of evidence for learned world models that run under deterministic authority and keeps every study and failure, including registered studies on public HAI control-testbed and server recordings. On 58 attacks staged on the HAI 22.04 testbed, a world model trained only on normal operation flags 44 at about one false-alarm episode per day.</description>
+    </item>
+    <item>
+      <title>Learned Caution, Deterministic Authority: A Calibration-First Runtime Boundary for Action-Conditioned Latent World Models in Cyber-Physical Systems</title>
+      <link>https://doi.org/10.5281/zenodo.22092356</link>
+      <guid isPermaLink="true">https://doi.org/10.5281/zenodo.22092356</guid>
+      <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
+      <category>Technical report</category>
+      <description>Technical report v1.1 by Vyom Kulshrestha, CC BY 4.0. A compact action-conditioned JEPA may reject or escalate a physical action but can never permit one. A selection-blinded 512-case PyBullet simulation benchmark records 79 unshielded collisions and zero observed shielded collisions; the deterministic rule accounts for all observed collision avoidance.</description>
+    </item>
+    <item>
+      <title>FerrumOS Incident-Dynamics and Real-Telemetry Evidence Dataset v1.0.0</title>
+      <link>https://doi.org/10.5281/zenodo.23473185</link>
+      <guid isPermaLink="true">https://doi.org/10.5281/zenodo.23473185</guid>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
+      <category>Dataset</category>
+      <description>Dataset, MIT. Protocols, selection records, results, ledgers, compact models and code for the registered incident-dynamics and real-telemetry studies in Prediction Is Not Permission. Upstream HAI and SMD recordings are not redistributed.</description>
+    </item>
+    <item>
+      <title>FerrumOS Physical JEPA Safety-Runtime Simulation Evidence Dataset v1.0.0</title>
+      <link>https://doi.org/10.5281/zenodo.22092320</link>
+      <guid isPermaLink="true">https://doi.org/10.5281/zenodo.22092320</guid>
+      <pubDate>Tue, 25 Aug 2026 00:00:00 +0000</pubDate>
+      <category>Dataset</category>
+      <description>Dataset, MIT. Deterministic-simulator calibration and held-out transitions, two sealed 512-case PyBullet catalogs, registered protocols, results and reproduction sources. Supports Learned Caution, Deterministic Authority.</description>
+    </item>
+    <item>
+      <title>FerrumOS World-Model Safety Dataset v1.0.0</title>
+      <link>https://doi.org/10.5281/zenodo.21829193</link>
+      <guid isPermaLink="true">https://doi.org/10.5281/zenodo.21829193</guid>
+      <pubDate>Fri, 07 Aug 2026 00:00:00 +0000</pubDate>
+      <category>Dataset</category>
+      <description>Dataset, MIT. 13,697 accounted state-action-next-state transitions from 3,639 QEMU episodes, with a data card, schema, checksums, an episode-split audit and verification scripts. Supports When Agents Control the Kernel.</description>
+    </item>
+  </channel>
+</rss>

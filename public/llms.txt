@@ -46,6 +46,7 @@ Use them for what FerrumOS is, how its authority model works, what was measured 
 - [Capability catalog](https://ferrum-os.vercel.app/capabilities.json)
 - [Benchmark catalog](https://ferrum-os.vercel.app/benchmarks.json)
 - [Release feed](https://ferrum-os.vercel.app/releases.json)
+- [Papers and datasets feed (RSS)](https://ferrum-os.vercel.app/feed.xml)
 
 ## Developers
 

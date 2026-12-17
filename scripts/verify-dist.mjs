@@ -11,6 +11,7 @@ const required = [
   'what-is-ferrumos.md',
   'robots.txt',
   'sitemap.xml',
+  'feed.xml',
   'llms.txt',
   'llms-full.txt',
   'proof.md',
