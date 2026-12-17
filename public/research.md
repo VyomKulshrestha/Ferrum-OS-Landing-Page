@@ -2,7 +2,7 @@
 
 Updated 2026-12-17.
 
-Current-main evidence snapshot: [`84926841a401760b869af158ee80b0e709d0d6af`](https://github.com/VyomKulshrestha/Ferrum-OS/commit/84926841a401760b869af158ee80b0e709d0d6af).
+Current-main evidence snapshot: [`82a896b8fded3c3a37f7c317e09aa08bf7a75e94`](https://github.com/VyomKulshrestha/Ferrum-OS/commit/82a896b8fded3c3a37f7c317e09aa08bf7a75e94).
 
 FerrumOS studies a narrow systems question: can a learned forecast add caution before an operating-system action while deterministic policy and the kernel retain final authority?
 
@@ -22,9 +22,9 @@ The 0.2 percentage-point difference does not establish a material JEPA safety ad
 
 ## Physical prediction boundary
 
-The physical JEPA result comes from deterministic simulator traces. It is permanently shadow-only and cannot create an actuator permit or override a deterministic stop. The surrounding simulator-backed software tier now binds versioned sessions, replay/faults, virtual devices, simulator bridges, deterministic supervision, ROS 2/MQTT/CAN conformance, actuator-disabled delivery, bounded neural proposals, and host-managed cells.
+The physical JEPA result comes from deterministic simulator traces. At runtime it may add caution inside a digest-bound simulator session; it stays shadow-only for hardware-in-the-loop and live delivery and cannot create an actuator permit or override a deterministic stop. The surrounding simulator-backed software tier now binds versioned sessions, replay/faults, virtual devices, simulator bridges, deterministic supervision, ROS 2/MQTT/CAN conformance, actuator-disabled delivery, bounded neural proposals, and host-managed cells.
 
-The named regression snapshot records 152/152 deterministic contract tests and 32/32 model/decoder gates passing. It is not evidence of installed simulator/transport infrastructure, native hypervisor containment, real-robot, camera, live hardware-in-the-loop, hard-real-time, or general physical-safety performance.
+The contract tests and model/decoder gates pass on the named evidence snapshot ([benchmarks.json](https://ferrum-os.vercel.app/benchmarks.json) has the snapshot counts, the [README evidence snapshot](https://github.com/VyomKulshrestha/Ferrum-OS#evidence-snapshot) the current ones). It is not evidence of installed simulator/transport infrastructure, native hypervisor containment, real-robot, camera, live hardware-in-the-loop, hard-real-time, or general physical-safety performance.
 
 ## Neural intent boundary
 

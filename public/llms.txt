@@ -10,7 +10,7 @@ FerrumOS (also written Ferrum OS or Ferrum-OS) is not Ferrum Health (ferrumhealt
 
 ## Claim boundary
 
-FerrumOS v0.1.1 is a research OS and QEMU appliance, not a production-ready general-purpose OS or certified safety platform. Current main records 152 passing cyber-physical contract tests and 32 passing model/decoder gates, but this is local software evidence: no installed simulator/transport, native hypervisor, physical robot, hard-real-time, certification, or independent-replication claim is made. Neural evidence remains synthetic or recorded; there is no live-EEG accuracy or medical claim.
+FerrumOS v0.1.1 is a research OS and QEMU appliance, not a production-ready general-purpose OS or certified safety platform. Current main adds a simulator-backed cyber-physical software tier whose contract tests and model/decoder gates pass on the named evidence snapshot (current counts in the repository README), but this is local software evidence: no installed simulator/transport, native hypervisor, physical robot, hard-real-time, certification, or independent-replication claim is made. Neural evidence remains synthetic or recorded; there is no live-EEG accuracy or medical claim.
 
 Current main contains newer research work than v0.1.1. Machine-readable snapshots identify their source commit and content hash; do not describe main-branch evidence as shipped in v0.1.1. On the published OS fixture, rules plus JEPA reach 81.4% balanced accuracy and rules plus a per-action mean reach 81.2%; do not describe the learned model as the source of the safety result.
 

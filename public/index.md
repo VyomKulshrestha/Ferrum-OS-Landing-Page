@@ -24,4 +24,4 @@ FerrumOS (also written Ferrum OS or Ferrum-OS) is not Ferrum Health, not the Fer
 
 ## Claim boundary
 
-FerrumOS v0.1.1 is the latest tagged software release. Current main contains newer research, including a simulator-backed cyber-physical tier with 152 passing contract tests and 32 passing model/decoder gates in the named snapshot. FerrumOS is not a production-ready general-purpose OS or certified safety platform; no installed simulator/transport, native hypervisor, live EEG, medical, real robot, hard-real-time, or broad physical-PC claim is made.
+FerrumOS v0.1.1 is the latest tagged software release. Current main contains newer research, including a simulator-backed cyber-physical tier whose contract tests and model/decoder gates pass in the named evidence snapshot; the repository README gives the current counts. FerrumOS is not a production-ready general-purpose OS or certified safety platform; no installed simulator/transport, native hypervisor, live EEG, medical, real robot, hard-real-time, or broad physical-PC claim is made.

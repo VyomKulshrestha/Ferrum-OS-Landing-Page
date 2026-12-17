@@ -23,7 +23,7 @@ The agent can observe, plan, act, verify, and reflect. Its effects cross the Fer
 
 - 41 canonical executable operations are present in the current catalog snapshot.
 - 37 operations are advertised directly to the model.
-- 61 kernel syscalls are numbered 0 through 60.
+- The kernel syscall ABI is numbered and contiguous; capabilities.json gives the count at its source commit (68 calls, numbered 0 through 67, on 17 December 2026).
 - Five permission tiers separate observation, safe execution, network access, modifying actions, and destructive actions.
 - Unknown operations fail closed.
 - Modify and destructive paths retain operator confirmation.
@@ -57,9 +57,9 @@ These timings cover capture, encoder, transition, and safety-predicate preview. 
 
 ## Physical and neural boundaries
 
-Current main implements a simulator-backed cyber-physical reference vertical: versioned evidence sessions, deterministic replay and fault injection, virtual devices, simulator bridge contracts, deterministic supervision and watchdogs, ROS 2/MQTT/CAN conformance, actuator-disabled delivery, bounded neural proposals, host-managed agent cells, privacy, and reliability primitives. The named snapshot records 152/152 deterministic contract tests and 32/32 model/decoder gates passing.
+Current main implements a simulator-backed cyber-physical reference vertical: versioned evidence sessions, deterministic replay and fault injection, virtual devices, simulator bridge contracts, deterministic supervision and watchdogs, ROS 2/MQTT/CAN conformance, actuator-disabled delivery, bounded neural proposals, host-managed agent cells, privacy, and reliability primitives. The contract tests and model/decoder gates pass on the named evidence snapshot; benchmarks.json carries the snapshot counts and the repository README the current ones.
 
-The physical JEPA result is deterministic simulator evidence and remains permanently shadow-only. It has no actuator authority. The software result does not establish an installed Gazebo/Webots/ROS 2/MQTT/CAN deployment, native hypervisor containment, robot, camera, live hardware-in-the-loop, hard-real-time, certified-safety, or independent-replication claim.
+The physical JEPA result is deterministic simulator evidence. At runtime the physical JEPA may add caution inside a digest-bound simulator session; it stays shadow-only for hardware-in-the-loop and live delivery and has no actuator or permit authority. The software result does not establish an installed Gazebo/Webots/ROS 2/MQTT/CAN deployment, native hypervisor containment, robot, camera, live hardware-in-the-loop, hard-real-time, certified-safety, or independent-replication claim.
 
 The neural path is limited to deterministic synthetic or recorded evidence, artifact abstention, explicit non-neural arming, signed evidence, revision checks, and proposal-only UI or compiled read-only goals. No human participant or live-EEG accuracy has been measured. FerrumOS makes no medical, diagnostic, clinical, thought-decoding, mind-reading, or silent physical-control claim.
 

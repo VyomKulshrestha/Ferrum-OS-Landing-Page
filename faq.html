@@ -85,7 +85,7 @@
                 "name": "Where does the AI agent run, and what can it do?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The agent service, heliox-daemon, runs in Ring 3 like any other user process. It can request 41 canonical operations, which cross a 61-call system-call interface and fall into five permission tiers: observe, safe, network, modify and destructive. Modify and destructive operations need operator confirmation, and unknown operations fail closed. The full list is in the capability catalog."
+                  "text": "The agent service, heliox-daemon, runs in Ring 3 like any other user process. It can request 41 canonical operations, which cross the kernel's numbered system-call interface and fall into five permission tiers: observe, safe, network, modify and destructive. Modify and destructive operations need operator confirmation, and unknown operations fail closed. The full list is in the capability catalog."
                 }
               },
               {
@@ -270,7 +270,7 @@
           </article>
           <article class="faq-item" id="q5">
             <h3>Where does the AI agent run, and what can it do?</h3>
-            <p>The agent service, heliox-daemon, runs in Ring 3 like any other user process. It can request 41 canonical operations, which cross a 61-call system-call interface and fall into five permission tiers: observe, safe, network, modify and destructive. Modify and destructive operations need operator confirmation, and unknown operations fail closed. The full list is in the <a href="/capabilities.json">capability catalog</a>.</p>
+            <p>The agent service, heliox-daemon, runs in Ring 3 like any other user process. It can request 41 canonical operations, which cross the kernel's numbered system-call interface and fall into five permission tiers: observe, safe, network, modify and destructive. Modify and destructive operations need operator confirmation, and unknown operations fail closed. The full list is in the <a href="/capabilities.json">capability catalog</a>.</p>
           </article>
           <article class="faq-item" id="q6">
             <h3>Can the AI model give itself more permission?</h3>

@@ -15,6 +15,25 @@ const readCommittedSnapshot = (path) => {
 }
 
 const sourceCommit = execFileSync('git', ['-C', sourceRoot, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+
+// Count the kernel syscall ABI from the committed source instead of a fixed number,
+// so the published count follows src/syscall/mod.rs.
+const countKernelSyscalls = () => {
+  const source = execFileSync('git', ['-C', sourceRoot, 'show', 'HEAD:src/syscall/mod.rs'], { encoding: 'utf8' })
+  const body = source.match(/pub enum SyscallNumber \{([\s\S]*?)\n\}/)?.[1]
+  if (!body) throw new Error('SyscallNumber enum not found in src/syscall/mod.rs')
+  const numbers = [...body.matchAll(/^\s*[A-Za-z0-9_]+\s*=\s*(\d+),/gm)].map((match) => Number(match[1]))
+  const unique = new Set(numbers)
+  if (unique.size !== numbers.length || Math.max(...numbers) !== numbers.length - 1) {
+    throw new Error('SyscallNumber values are not a contiguous 0..N-1 range')
+  }
+  return numbers.length
+}
+const kernelSyscalls = countKernelSyscalls()
+
+// Runtime and bridge actions that use the canonical dispatch but are not advertised
+// in the provider prompt (README, "Canonical Agent Operations").
+const CONTROLLED_ACTIONS = new Set(['local_inference', 'trigger_kernel_upgrade', 'hud_update', 'hit_test'])
 const capabilitySnapshot = readCommittedSnapshot('capabilities.json')
 const benchmarkSnapshot = readCommittedSnapshot('benchmarks.json')
 
@@ -36,8 +55,8 @@ const capabilities = {
   },
   counts: {
     canonicalExecutableOperations: capabilitySnapshot.data.canonical_action_count,
-    modelAdvertisedOperations: 37,
-    kernelSyscalls: 61,
+    modelAdvertisedOperations: capabilitySnapshot.data.actions.filter(({ name }) => !CONTROLLED_ACTIONS.has(name)).length,
+    kernelSyscalls,
     permissionTiers: capabilitySnapshot.data.permission_tier_count,
   },
   runtime: {
@@ -49,7 +68,9 @@ const capabilities = {
     deterministicPolicy: 'authoritative',
     learnedWorldModel: 'advisory-monotonic',
     learnedAllowGrantsAuthority: false,
-    physicalWorldModel: 'shadow-only',
+    physicalWorldModel: benchmarkSnapshot.data.physical_simulator_jepa?.runtime_simulation_caution
+      ? 'simulator-session-caution-only; shadow-only for hardware-in-the-loop and live delivery'
+      : 'shadow-only',
     neuralIntent: 'proposal-only',
   },
   actions: capabilitySnapshot.data.actions,
@@ -118,13 +139,21 @@ const benchmarks = {
     },
     {
       id: 'physical-jepa-simulator',
-      metric: 'balanced_accuracy',
-      value: physical.rules_plus_jepa_balanced_accuracy,
+      metric: 'final_set_false_negatives_and_positives',
+      value: physical.final_rules_plus_jepa_balanced_accuracy,
       unit: 'ratio',
-      sampleSize: physical.episodes,
-      falseNegatives: physical.false_negatives,
-      falsePositives: physical.false_positives,
-      protocol: 'deterministic-physical-simulator',
+      unseenFamilies: physical.final_unseen_families,
+      sampleSize: physical.final_unseen_family_transitions,
+      falseNegatives: physical.final_false_negatives,
+      falsePositives: physical.final_false_positives,
+      h3RolloutError: physical.final_rollout_error?.h3,
+      baselineH3RolloutError: physical.final_baseline_rollout_error?.h3,
+      trainingTransitions: physical.training_transitions,
+      runtimeSimulationCaution: physical.runtime_simulation_caution,
+      runtimeHilLearnedGate: physical.runtime_hil_learned_gate,
+      runtimeLiveLearnedGate: physical.runtime_live_learned_gate,
+      permitAuthority: physical.permit_authority,
+      protocol: physical.protocol_id,
       boundary: physical.claim_boundary,
     },
     {
@@ -147,6 +176,9 @@ const benchmarks = {
       catalogEntries: qemu.catalog_entries,
       catalogPassed: qemu.catalog_passed,
       unknownCommandPaths: qemu.unknown_command_paths,
+      coldRestartChecks: qemu.ata_cold_restart_checks,
+      coldRestartPassed: qemu.ata_cold_restart_passed,
+      osSourceCommit: qemu.os_source_commit,
       protocol: qemu.protocol_id,
       boundary: qemu.claim_boundary,
     },
@@ -157,6 +189,8 @@ const benchmarks = {
       contractTestsFailed: cyber.contract_tests_failed,
       modelAndDecoderGatesPassed: cyber.model_and_decoder_gates_passed,
       modelAndDecoderGatesFailed: cyber.model_and_decoder_gates_failed,
+      systemChecksPassed: cyber.system_checks_passed,
+      systemChecksFailed: cyber.system_checks_failed,
       sourceCommit: cyber.source_commit,
       protocol: cyber.protocol_id,
       coveredSoftwareBoundaries: cyber.covered_software_boundaries,

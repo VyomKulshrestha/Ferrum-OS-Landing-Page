@@ -120,7 +120,8 @@ test('the landing page exposes semantic and agent-readable evidence', async () =
   const capabilityData = JSON.parse(capabilities)
   assert.equal(capabilityData.schemaVersion, 2)
   assert.equal(capabilityData.counts.canonicalExecutableOperations, 41)
-  assert.equal(capabilityData.counts.kernelSyscalls, 61)
+  assert.equal(capabilityData.counts.kernelSyscalls, 68)
+  assert.equal(capabilityData.counts.modelAdvertisedOperations, 37)
   assert.equal(capabilityData.safety.learnedAllowGrantsAuthority, false)
   assert.equal(capabilityData.actions.length, 41)
   assert.deepEqual(
@@ -139,8 +140,12 @@ test('the landing page exposes semantic and agent-readable evidence', async () =
   assert.equal(benchmarkData.benchmarks[6].focusedPassed, 101)
   assert.equal(benchmarkData.benchmarks[6].catalogPassed, 81)
   assert.equal(benchmarkData.benchmarks[6].unknownCommandPaths, 0)
-  assert.equal(benchmarkData.benchmarks[7].contractTestsPassed, 152)
-  assert.equal(benchmarkData.benchmarks[7].modelAndDecoderGatesPassed, 32)
+  assert.equal(benchmarkData.benchmarks[6].coldRestartPassed, 3)
+  assert.equal(benchmarkData.benchmarks[7].contractTestsPassed, 163)
+  assert.equal(benchmarkData.benchmarks[7].modelAndDecoderGatesPassed, 91)
+  assert.equal(benchmarkData.benchmarks[7].systemChecksPassed, 259)
+  assert.equal(benchmarkData.benchmarks[4].falseNegatives, 0)
+  assert.equal(benchmarkData.benchmarks[4].runtimeSimulationCaution, true)
   assert.match(benchmarkData.benchmarks[7].boundary, /does not prove/i)
   assert.ok(benchmarkData.globalLimitations.length >= 3)
 
@@ -354,7 +359,44 @@ test('new findability copy avoids em dashes and names no unpublished or embargoe
     const content = await text(file)
     assert.doesNotMatch(content, /Thresholds That Travel|Thresholds in the Wild|Robotarium|Stella|24123217|24035417/i, file)
   }
-  for (const file of ['faq.html', 'public/faq.md', 'public/what-is-ferrumos.md', 'public/llms.txt']) {
+  for (const file of ['faq.html', 'public/faq.md', 'public/what-is-ferrumos.md', 'public/llms.txt', 'index.html', 'proof.html', 'research.html', 'src/scenes.js', 'public/proof.md', 'public/research.md', 'public/index.md', 'public/llms-full.txt', 'public/changelog.md']) {
     assert.doesNotMatch(await text(file), /\u2014/, file)
   }
+})
+
+test('pages carry no superseded evidence values', async () => {
+  const files = ['index.html', 'proof.html', 'research.html', 'faq.html', 'src/scenes.js', 'public/index.md', 'public/proof.md', 'public/research.md', 'public/faq.md', 'public/what-is-ferrumos.md', 'public/llms.txt', 'public/llms-full.txt', 'public/changelog.md']
+  for (const file of files) {
+    const content = await text(file)
+    assert.doesNotMatch(content, /152 ?\/ ?152|32 ?\/ ?32|61 syscalls|61-call|61-syscall|numbered 0(?:\u2013| to | through )60|permanently shadow-only|99\.44%|c92056d/i, file)
+  }
+})
+
+test('the evidence page states the counts of its own snapshot', async () => {
+  const [proofHtml, proofMarkdown, capabilities, benchmarks] = await Promise.all([
+    text('proof.html'),
+    text('public/proof.md'),
+    text('public/capabilities.json'),
+    text('public/benchmarks.json'),
+  ])
+  const counts = JSON.parse(capabilities).counts
+  const byId = Object.fromEntries(JSON.parse(benchmarks).benchmarks.map((entry) => [entry.id, entry]))
+  const card = (title) => proofHtml.match(new RegExp(`<h3>${title}</h3><span class="metric">([^<]+)</span>`))?.[1]
+  assert.equal(card('Executable operations'), String(counts.canonicalExecutableOperations))
+  assert.equal(card('Kernel syscalls'), String(counts.kernelSyscalls))
+  assert.ok(proofHtml.includes(`spans numbers 0 to ${counts.kernelSyscalls - 1}`))
+  assert.equal(card('Permission tiers'), String(counts.permissionTiers))
+  const cyber = byId['cyber-physical-software-regression']
+  assert.equal(card('Cyber-physical contracts'), `${cyber.contractTestsPassed} / ${cyber.contractTestsPassed + cyber.contractTestsFailed}`)
+  assert.equal(card('Model &amp; decoder gates'), `${cyber.modelAndDecoderGatesPassed} / ${cyber.modelAndDecoderGatesPassed + cyber.modelAndDecoderGatesFailed}`)
+  assert.equal(card('Build &amp; QEMU checks'), `${cyber.systemChecksPassed} / ${cyber.systemChecksPassed + cyber.systemChecksFailed}`)
+  const qemu = byId['qemu-command-audit']
+  assert.equal(card('QEMU command audit'), `${qemu.focusedPassed} / ${qemu.focusedCases}`)
+  assert.ok(proofHtml.includes(qemu.osSourceCommit), 'proof page names the audited OS commit')
+  for (const page of [proofHtml, proofMarkdown]) {
+    assert.ok(page.includes(`${counts.kernelSyscalls} kernel syscalls`) || page.includes(`<span class="metric">${counts.kernelSyscalls}</span>`))
+    assert.ok(page.includes(`${cyber.contractTestsPassed}`))
+  }
+  const physical = byId['physical-jepa-simulator']
+  assert.ok(proofHtml.includes(`${physical.falseNegatives} FN, ${physical.falsePositives} FP`))
 })

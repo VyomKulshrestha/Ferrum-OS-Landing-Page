@@ -36,7 +36,7 @@ No. FerrumOS has its own kernel written in Rust, with its own scheduler, memory 
 
 ### Where does the AI agent run, and what can it do?
 
-The agent service, heliox-daemon, runs in Ring 3 like any other user process. It can request 41 canonical operations, which cross a 61-call system-call interface and fall into five permission tiers: observe, safe, network, modify and destructive. Modify and destructive operations need operator confirmation, and unknown operations fail closed. The full list is in the [capability catalog](https://ferrum-os.vercel.app/capabilities.json).
+The agent service, heliox-daemon, runs in Ring 3 like any other user process. It can request 41 canonical operations, which cross the kernel's numbered system-call interface and fall into five permission tiers: observe, safe, network, modify and destructive. Modify and destructive operations need operator confirmation, and unknown operations fail closed. The full list is in the [capability catalog](https://ferrum-os.vercel.app/capabilities.json).
 
 ### Can the AI model give itself more permission?
 

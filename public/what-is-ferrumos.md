@@ -15,7 +15,7 @@ Updated 2026-12-17. Canonical identity page for FerrumOS.
 
 ## How it works, in one paragraph
 
-The agent service, heliox-daemon, runs in Ring 3. It can request 41 canonical operations through a 61-call system-call interface, grouped into five permission tiers (observe, safe, network, modify, destructive). Modify and destructive operations need operator confirmation, and unknown operations fail closed. Before an eligible action runs, a deterministic model and an action-conditioned JEPA world model preview its effect, and the riskier result wins. The learned model can add caution; it cannot grant a capability, skip a confirmation or remove a deterministic warning.
+The agent service, heliox-daemon, runs in Ring 3. It can request 41 canonical operations through the kernel's numbered system-call interface, grouped into five permission tiers (observe, safe, network, modify, destructive). Modify and destructive operations need operator confirmation, and unknown operations fail closed. Before an eligible action runs, a deterministic model and an action-conditioned JEPA world model preview its effect, and the riskier result wins. The learned model can add caution; it cannot grant a capability, skip a confirmation or remove a deterministic warning.
 
 ## What FerrumOS is not
 

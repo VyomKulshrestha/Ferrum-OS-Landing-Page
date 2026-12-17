@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070806" />
-    <meta name="description" content="Reproducible FerrumOS evidence: capabilities, JEPA evaluation, latency, 152 cyber-physical contracts, 32 model gates, and explicit hardware claim boundaries." />
+    <meta name="description" content="Reproducible FerrumOS evidence: the capability catalog, JEPA evaluation, preview latency and cyber-physical software checks, each tied to a source commit, with explicit hardware claim boundaries." />
     <meta name="author" content="Vyom Kulshrestha" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href="https://ferrum-os.vercel.app/proof" />
@@ -15,7 +15,7 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="FerrumOS" />
     <meta property="og:title" content="FerrumOS evidence & limitations" />
-    <meta property="og:description" content="Reproduce FerrumOS capability, latency, JEPA, simulator, and synthetic neural results—and read the limits attached to every result." />
+    <meta property="og:description" content="Reproduce FerrumOS capability, latency, JEPA, simulator and synthetic neural results, and read the limits attached to every result." />
     <meta property="og:url" content="https://ferrum-os.vercel.app/proof" />
     <meta property="og:image" content="https://ferrum-os.vercel.app/og-ferrumos.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -35,16 +35,18 @@
             "headline": "FerrumOS evidence and limitations",
             "description": "Reproducible capability, world-model, latency, cyber-physical software, physical-simulator, and synthetic-neural evidence with explicit claim boundaries.",
             "url": "https://ferrum-os.vercel.app/proof",
-            "dateModified": "2026-08-13",
-            "version": "84926841a401760b869af158ee80b0e709d0d6af",
+            "dateModified": "2026-12-17",
+            "version": "82a896b8fded3c3a37f7c317e09aa08bf7a75e94",
             "author": { "@type": "Person", "name": "Vyom Kulshrestha", "url": "https://github.com/VyomKulshrestha" },
             "citation": [
-              "https://doi.org/10.5281/zenodo.21829808",
-              "https://doi.org/10.5281/zenodo.21829193"
+              "https://doi.org/10.5281/zenodo.24189855",
+              "https://doi.org/10.5281/zenodo.21829193",
+              "https://doi.org/10.5281/zenodo.22092356",
+              "https://doi.org/10.5281/zenodo.24189826"
             ],
             "isBasedOn": [
-              "https://raw.githubusercontent.com/VyomKulshrestha/Ferrum-OS/84926841a401760b869af158ee80b0e709d0d6af/capabilities.json",
-              "https://raw.githubusercontent.com/VyomKulshrestha/Ferrum-OS/84926841a401760b869af158ee80b0e709d0d6af/benchmarks.json"
+              "https://raw.githubusercontent.com/VyomKulshrestha/Ferrum-OS/82a896b8fded3c3a37f7c317e09aa08bf7a75e94/capabilities.json",
+              "https://raw.githubusercontent.com/VyomKulshrestha/Ferrum-OS/82a896b8fded3c3a37f7c317e09aa08bf7a75e94/benchmarks.json"
             ],
             "isPartOf": { "@id": "https://ferrum-os.vercel.app/#software" }
           },
@@ -53,16 +55,16 @@
             "@id": "https://ferrum-os.vercel.app/benchmarks.json#dataset",
             "name": "FerrumOS public benchmark snapshot",
             "url": "https://ferrum-os.vercel.app/benchmarks.json",
-            "identifier": "git:84926841a401760b869af158ee80b0e709d0d6af",
-            "version": "84926841a401760b869af158ee80b0e709d0d6af",
+            "identifier": "git:82a896b8fded3c3a37f7c317e09aa08bf7a75e94",
+            "version": "82a896b8fded3c3a37f7c317e09aa08bf7a75e94",
             "license": "https://opensource.org/license/mit",
             "measurementTechnique": "Versioned repository verification scripts and documented QEMU/WHPX protocols",
-            "isBasedOn": "https://raw.githubusercontent.com/VyomKulshrestha/Ferrum-OS/84926841a401760b869af158ee80b0e709d0d6af/benchmarks.json"
+            "isBasedOn": "https://raw.githubusercontent.com/VyomKulshrestha/Ferrum-OS/82a896b8fded3c3a37f7c317e09aa08bf7a75e94/benchmarks.json"
           }
         ]
       }
     </script>
-    <title>Evidence & limitations — FerrumOS</title>
+    <title>FerrumOS evidence and limitations</title>
   </head>
   <body>
     <nav class="page-nav">
@@ -72,8 +74,9 @@
     <main class="page-shell">
       <header class="page-hero">
         <div>
-          <p class="eyebrow snapshot-label">Evidence center / current main<a href="https://github.com/VyomKulshrestha/Ferrum-OS/commit/84926841a401760b869af158ee80b0e709d0d6af">Source 84926841a401760b869af158ee80b0e709d0d6af</a></p>
+          <p class="eyebrow snapshot-label">Evidence center / current main<a href="https://github.com/VyomKulshrestha/Ferrum-OS/commit/82a896b8fded3c3a37f7c317e09aa08bf7a75e94">Source 82a896b8fded3c3a37f7c317e09aa08bf7a75e94</a></p>
           <h1>Proof before promise.</h1>
+          <p class="updated">Counts below come from <a href="/capabilities.json">capabilities.json</a> and <a href="/benchmarks.json">benchmarks.json</a> at the source commit above, synced <time datetime="2026-12-17">17 December 2026</time>. For later changes, the <a href="https://github.com/VyomKulshrestha/Ferrum-OS#evidence-snapshot">README evidence snapshot</a> and <a href="https://github.com/VyomKulshrestha/Ferrum-OS/blob/main/docs/BENCHMARKS.md">BENCHMARKS.md</a> in the repository are the current record.</p>
         </div>
         <p class="hero-intro">FerrumOS publishes <strong>what was measured, how it was measured, and what the result does not prove.</strong> Learned forecasts can add caution. They cannot remove deterministic warnings or grant execution authority.</p>
       </header>
@@ -83,12 +86,13 @@
         <div>
           <div class="evidence-grid">
             <article class="evidence-card"><h3>Executable operations</h3><span class="metric">41</span><p>The catalog, declared count, and dispatch implementation independently agree. Thirty-seven are exposed directly to the model.</p></article>
-            <article class="evidence-card"><h3>Kernel syscalls</h3><span class="metric">61</span><p>The source enum spans syscall numbers 0–60. Agent effects still cross this deterministic ABI.</p></article>
+            <article class="evidence-card"><h3>Kernel syscalls</h3><span class="metric">68</span><p>The <code>SyscallNumber</code> enum in <code>src/syscall/mod.rs</code> spans numbers 0 to 67. Agent effects still cross this deterministic ABI.</p></article>
             <article class="evidence-card"><h3>Permission tiers</h3><span class="metric">5</span><p>Observe, safe, network, modify, and destructive classes remain distinct from model prediction.</p></article>
             <article class="evidence-card"><h3>Unknown actions</h3><span class="metric">Closed</span><p>Unrecognized catalog entries are rejected rather than silently mapped to a permissive fallback.</p></article>
-            <article class="evidence-card"><h3>QEMU command audit</h3><span class="metric">101 / 101</span><p>A dated emulator audit passed all focused cases and 81/81 catalog entries for OS source <a href="https://github.com/VyomKulshrestha/Ferrum-OS/commit/c92056d8635af5e4ee2a81351350b1b25cfd4861"><code>c92056d</code></a>; its evidence record is included in the current snapshot above.</p></article>
-            <article class="evidence-card"><h3>Cyber-physical contracts</h3><span class="metric">152 / 152</span><p>Deterministic physical-runtime, neural-protocol, neurod, and simulator-bridge tests passed on the named source snapshot.</p></article>
-            <article class="evidence-card"><h3>Model &amp; decoder gates</h3><span class="metric">32 / 32</span><p>Physical-model, robustness, and neural-simulator gates passed without promoting learned output into actuator authority.</p></article>
+            <article class="evidence-card"><h3>QEMU command audit</h3><span class="metric">101 / 101</span><p>A dated emulator audit passed all focused cases, 81/81 catalog entries and 3/3 copied-disk cold restarts for OS source <a href="https://github.com/VyomKulshrestha/Ferrum-OS/commit/f326e5500cc9446ddc56c6173125d5a9b6d6a0fe"><code>f326e55</code></a>; its evidence record is included in the snapshot above.</p></article>
+            <article class="evidence-card"><h3>Cyber-physical contracts</h3><span class="metric">163 / 163</span><p>Deterministic physical-runtime, neural-protocol, neurod and simulator-bridge tests passed at source <code>f326e55</code>.</p></article>
+            <article class="evidence-card"><h3>Model &amp; decoder gates</h3><span class="metric">91 / 91</span><p>Physical-model, robustness, HAI-evidence and neural-decoder gates passed without promoting learned output into actuator authority.</p></article>
+            <article class="evidence-card"><h3>Build &amp; QEMU checks</h3><span class="metric">259 / 259</span><p>The exact boot image, both command audits, cold-restart persistence, the booted bridge, the OS world-model checkpoints and the embedded local model.</p></article>
           </div>
         </div>
       </section>
@@ -100,11 +104,11 @@
             <thead><tr><th>Gate</th><th>Balanced accuracy</th><th>False negative rate</th><th>Boundary</th></tr></thead>
             <tbody>
               <tr><td>Rules + JEPA</td><td>81.4%</td><td>20.8%</td><td>Authored 500-episode counterfactual fixture</td></tr>
-              <tr><td>Rules + action mean</td><td>81.2%</td><td>—</td><td>No material JEPA advantage established over this simple baseline</td></tr>
-              <tr><td>Five complete pipelines</td><td>79.76% mean</td><td>—</td><td>Independent training runs on the same authored fixture</td></tr>
+              <tr><td>Rules + action mean</td><td>81.2%</td><td>Not reported</td><td>No material JEPA advantage established over this simple baseline</td></tr>
+              <tr><td>Five complete pipelines</td><td>79.76% mean</td><td>Not reported</td><td>Independent training runs on the same authored fixture</td></tr>
             </tbody>
           </table>
-          <p class="boundary-card"><strong>Claim boundary — do not overread this result</strong>The fixture is balanced and authored. It is not natural-use prevalence, independent human annotation, 500 live destructive executions, formal verification, or a certified safety result.</p>
+          <p class="boundary-card"><strong>Claim boundary</strong>Do not overread this result. The fixture is balanced and authored. It is not natural-use prevalence, independent human annotation, 500 live destructive executions, formal verification, or a certified safety result.</p>
         </div>
       </section>
 
@@ -119,7 +123,7 @@
       </section>
 
       <section class="evidence-section">
-        <div><p class="section-label">Cyber-physical software</p><h2>The reference vertical is wired—inside a strict evidence boundary.</h2></div>
+        <div><p class="section-label">Cyber-physical software</p><h2>The reference vertical is wired, inside a strict evidence boundary.</h2></div>
         <div>
           <p class="body-copy">Current main joins versioned provenance, deterministic replay and faults, virtual devices, Gazebo/ROS 2 and Webots bridge boundaries, watchdog and recovery logic, ROS 2/MQTT/CAN conformance, actuator-disabled delivery, bounded neural proposals, host-managed cells, privacy, and reliability primitives.</p>
           <p class="boundary-card"><strong>Claim boundary</strong>This local deterministic regression does not prove installed third-party infrastructure, physical clocks, live EEG, robot execution, hard-real-time behavior, native hypervisor containment, certification, or independent replication.</p>
@@ -132,7 +136,7 @@
           <table class="comparison">
             <thead><tr><th>Interface</th><th>Measured result</th><th>What it proves</th><th>What it does not</th></tr></thead>
             <tbody>
-              <tr><td>Physical JEPA</td><td>99.44% balanced accuracy; 1 FN, 16 FP</td><td>Deterministic simulator screening; permanently shadow-only</td><td>No robot, camera, hardware-in-the-loop, or actuator-permit claim</td></tr>
+              <tr><td>Physical JEPA</td><td>0 FN, 39 FP on the once-opened eight-family final set (20,480 transitions); H=3 error 0.36% against 0.75% for the frozen baseline</td><td>Deterministic simulator screening; may add caution inside a digest-bound simulator session, shadow-only for hardware-in-the-loop and live delivery</td><td>No robot, camera, hardware-in-the-loop, or actuator-permit claim</td></tr>
               <tr><td>Neural decoder</td><td>600/600 signals; 400/400 artifact abstentions; 0/10,000 idle candidates</td><td>Deterministic synthetic-evidence contract</td><td>No human participant, live-EEG accuracy, medical, or mind-reading claim</td></tr>
             </tbody>
           </table>
@@ -142,8 +146,9 @@
       <section class="evidence-section">
         <div><p class="section-label">Primary artifacts</p><h2>Reproduce the evidence yourself.</h2></div>
         <ul class="source-list">
-          <li><a href="https://doi.org/10.5281/zenodo.21829808">Technical report on Zenodo (DOI 10.5281/zenodo.21829808)</a> — 14-page report, CC BY 4.0.</li>
-          <li><a href="https://doi.org/10.5281/zenodo.21829193">World-model dataset v1.0.0</a> — 13,697 transitions from 3,639 QEMU episodes.</li>
+          <li><a href="https://doi.org/10.5281/zenodo.24189855">When Agents Control the Kernel, technical report v1.3 (DOI 10.5281/zenodo.24189855)</a>, CC BY 4.0. The <a href="/research#papers">research page</a> lists every paper.</li>
+          <li><a href="https://doi.org/10.5281/zenodo.21829193">World-model dataset v1.0.0</a>: 13,697 transitions from 3,639 QEMU episodes.</li>
+          <li><a href="https://github.com/VyomKulshrestha/Ferrum-OS#evidence-snapshot">README evidence snapshot</a>, the current record for every count on this page.</li>
           <li><a href="https://github.com/VyomKulshrestha/Ferrum-OS/blob/main/docs/BENCHMARKS.md">Benchmark definitions and limitations</a>.</li>
           <li><a href="https://github.com/VyomKulshrestha/Ferrum-OS/blob/main/docs/research/WORLD_MODEL_PAPER_EVALUATION.md">Paper evaluation protocol</a>.</li>
           <li><a href="https://raw.githubusercontent.com/VyomKulshrestha/Ferrum-OS/main/benchmarks.json">Machine-readable benchmark snapshot</a>.</li>

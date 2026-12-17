@@ -1,26 +1,30 @@
 # FerrumOS public changelog
 
-## Current main snapshot — 2026-08-14
+## Current main, 17 December 2026
 
-The current main branch contains research and system work newer than the latest tagged software release. Use the commit and content hashes in `capabilities.json` and `benchmarks.json` when citing this snapshot.
+The main branch is newer than the latest tagged software release. Cite the commit and content hashes in `capabilities.json` and `benchmarks.json` for any count taken from this snapshot; the repository README evidence snapshot is the current record.
 
-- Completed the simulator-backed cyber-physical software tier across deterministic evidence sessions, replay/faults, virtual devices, simulator bridges, supervision/watchdogs, transport conformance, actuator-disabled delivery, bounded neural proposals, host-managed cells, privacy, and reliability primitives.
-- Published 152/152 passing deterministic contract tests and 32/32 passing model/decoder gates with explicit external hardware and deployment boundaries.
+Since v0.1.1, main has added:
+
+- A simulator-backed cyber-physical software tier: deterministic evidence sessions, replay and faults, virtual devices, simulator bridges, supervision and watchdogs, ROS 2/MQTT/CAN conformance, actuator-disabled delivery, bounded neural proposals and host-managed cells.
+- A physical JEPA that may add caution inside a digest-bound simulator session and stays shadow-only for hardware-in-the-loop and live delivery.
+- Kernel hardening: 52 defects fixed over four audit rounds, with run-time tests wherever one could reach the defect, then SMEP and SMAP where the CPU reports them, a per-process kernel heap cap, guard pages, sender identity on IPC, version-checked file write, delete and exec, and pointer and focus targets, so an operator approval binds to the exact file version or window it was given for. The syscall ABI grew from 47 calls at v0.1.1 to 68.
+- Papers: When Agents Control the Kernel v1.3, Prediction Is Not Permission v1.4, The Operator in the Loop v1.0, and the joint ledger-gate report with RelicTek. The [research page](https://ferrum-os.vercel.app/research#papers) lists every DOI.
 
 - [Compare v0.1.1 with current main](https://github.com/VyomKulshrestha/Ferrum-OS/compare/v0.1.1...main)
 - [Current commits](https://github.com/VyomKulshrestha/Ferrum-OS/commits/main)
 
-## v0.1.1 — latest tagged software release
+## v0.1.1, latest tagged software release
 
-FerrumOS v0.1.1 is the latest tagged software release. It is a research OS and documented QEMU/Bochs appliance, not a production-ready general-purpose OS.
+FerrumOS v0.1.1 (27 July 2026) is the latest tagged software release. It is a research OS and documented QEMU/Bochs appliance, not a production-ready general-purpose OS.
 
 - [Release page](https://github.com/VyomKulshrestha/Ferrum-OS/releases/tag/v0.1.1)
 - [Source at v0.1.1](https://github.com/VyomKulshrestha/Ferrum-OS/tree/v0.1.1)
 
-## world-model-study-v1.0.0 — frozen research artifact
+## world-model-study-v1.0.0, frozen research artifact
 
-This frozen research release accompanies the technical report and versioned dataset. Its authored fixture does not establish formal safety or a material JEPA advantage over the simple per-action mean baseline.
+This frozen research release accompanies version 1.0 of the technical report and the versioned dataset. Its authored fixture does not establish formal safety or a material JEPA advantage over the simple per-action mean baseline.
 
 - [Research release](https://github.com/VyomKulshrestha/Ferrum-OS/releases/tag/world-model-study-v1.0.0)
-- [Technical report](https://doi.org/10.5281/zenodo.21829808)
+- [Technical report v1.0](https://doi.org/10.5281/zenodo.21829808); the current version is [v1.3](https://doi.org/10.5281/zenodo.24189855)
 - [Dataset](https://doi.org/10.5281/zenodo.21829193)

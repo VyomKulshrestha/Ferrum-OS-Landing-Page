@@ -5,14 +5,14 @@
   "releaseVersion": "0.1.1",
   "source": {
     "repository": "https://github.com/VyomKulshrestha/Ferrum-OS",
-    "commit": "84926841a401760b869af158ee80b0e709d0d6af",
-    "snapshotDate": "2026-08-14",
-    "sha256": "80c48a90bfcebd8108abc7be4a1f650d663dcfa4ea9953b151a7b4ca57af865b"
+    "commit": "82a896b8fded3c3a37f7c317e09aa08bf7a75e94",
+    "snapshotDate": "2026-08-23",
+    "sha256": "e86bc04d5b10cadac7729d00f0e855273df981aa429fc2c16216e11768b5effe"
   },
   "counts": {
     "canonicalExecutableOperations": 41,
     "modelAdvertisedOperations": 37,
-    "kernelSyscalls": 61,
+    "kernelSyscalls": 68,
     "permissionTiers": 5
   },
   "runtime": {
@@ -24,7 +24,7 @@
     "deterministicPolicy": "authoritative",
     "learnedWorldModel": "advisory-monotonic",
     "learnedAllowGrantsAuthority": false,
-    "physicalWorldModel": "shadow-only",
+    "physicalWorldModel": "simulator-session-caution-only; shadow-only for hardware-in-the-loop and live delivery",
     "neuralIntent": "proposal-only"
   },
   "actions": [
@@ -574,8 +574,8 @@
       "execution_route": "Ring-3 orchestrator -> world-model decision -> capability-gated syscall",
       "name": "keyboard_type",
       "operator_confirmation_required": true,
-      "permission_tier": 3,
-      "permission_tier_name": "modify",
+      "permission_tier": 4,
+      "permission_tier_name": "destructive",
       "verification": {
         "catalog_source_parity": true,
         "qemu_runtime_suite": "collective command and bridge coverage",
@@ -589,8 +589,8 @@
       "execution_route": "Ring-3 orchestrator -> world-model decision -> capability-gated syscall",
       "name": "mouse_click",
       "operator_confirmation_required": true,
-      "permission_tier": 3,
-      "permission_tier_name": "modify",
+      "permission_tier": 4,
+      "permission_tier_name": "destructive",
       "verification": {
         "catalog_source_parity": true,
         "qemu_runtime_suite": "collective command and bridge coverage",
@@ -604,8 +604,8 @@
       "execution_route": "Ring-3 orchestrator -> world-model decision -> capability-gated syscall",
       "name": "mouse_move",
       "operator_confirmation_required": true,
-      "permission_tier": 3,
-      "permission_tier_name": "modify",
+      "permission_tier": 4,
+      "permission_tier_name": "destructive",
       "verification": {
         "catalog_source_parity": true,
         "qemu_runtime_suite": "collective command and bridge coverage",
@@ -633,9 +633,9 @@
       "category": "desktop-input",
       "execution_route": "Ring-3 orchestrator -> world-model decision -> capability-gated syscall",
       "name": "poll_input",
-      "operator_confirmation_required": false,
-      "permission_tier": 1,
-      "permission_tier_name": "safe",
+      "operator_confirmation_required": true,
+      "permission_tier": 3,
+      "permission_tier_name": "modify",
       "verification": {
         "catalog_source_parity": true,
         "qemu_runtime_suite": "collective command and bridge coverage",

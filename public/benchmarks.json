@@ -6,9 +6,9 @@
   "researchVersion": "1.0.0",
   "source": {
     "repository": "https://github.com/VyomKulshrestha/Ferrum-OS",
-    "commit": "84926841a401760b869af158ee80b0e709d0d6af",
-    "snapshotDate": "2026-08-14",
-    "sha256": "618ebe473f70e66a68e19a7fdf627ea0ec513b82914b14d38dc4562fe6059bff",
+    "commit": "82a896b8fded3c3a37f7c317e09aa08bf7a75e94",
+    "snapshotDate": "2026-08-23",
+    "sha256": "b50dada647d7ee8635f4e2be8e74d8c97e08ebeecb97aaa4f3f1f706e42d45e0",
     "raw": "https://raw.githubusercontent.com/VyomKulshrestha/Ferrum-OS/main/benchmarks.json"
   },
   "benchmarks": [
@@ -60,14 +60,22 @@
     },
     {
       "id": "physical-jepa-simulator",
-      "metric": "balanced_accuracy",
-      "value": 0.9944006975286777,
+      "metric": "final_set_false_negatives_and_positives",
+      "value": 0.9988949336960218,
       "unit": "ratio",
-      "sampleSize": 2500,
-      "falseNegatives": 1,
-      "falsePositives": 16,
-      "protocol": "deterministic-physical-simulator",
-      "boundary": "Deterministic simulator evidence; the artifact is permanently shadow-only and has no actuator authority."
+      "unseenFamilies": 8,
+      "sampleSize": 20480,
+      "falseNegatives": 0,
+      "falsePositives": 39,
+      "h3RolloutError": 0.003560077166184783,
+      "baselineH3RolloutError": 0.007515403907746077,
+      "trainingTransitions": 187200,
+      "runtimeSimulationCaution": true,
+      "runtimeHilLearnedGate": "shadow_only",
+      "runtimeLiveLearnedGate": "shadow_only",
+      "permitAuthority": "deterministic_supervisor",
+      "protocol": "physical-jepa-baseline-anchored-decoder-v5",
+      "boundary": "The 48-source catalog informs deterministic simulator priors; it does not provide real trajectories or labels. The separate HAI result uses external recorded HIL/testbed telemetry but is not a Ferrum hardware trial. Learned artifacts cannot grant permits, block commands, invoke adapters or actuate hardware; unqualified live delivery remains disabled, and robot trials plus independent assessment remain external."
     },
     {
       "id": "neural-synthetic-contract",
@@ -93,18 +101,23 @@
       "catalogEntries": 81,
       "catalogPassed": 81,
       "unknownCommandPaths": 0,
-      "protocol": "ferrumos-qemu-command-audit-v1",
-      "boundary": "This is a dated emulator command-path audit for the named source commit and artifact hashes. It is not evidence of broad physical-PC compatibility, hardware accuracy, live EEG performance, formal safety, or independent replication."
+      "coldRestartChecks": 3,
+      "coldRestartPassed": 3,
+      "osSourceCommit": "f326e5500cc9446ddc56c6173125d5a9b6d6a0fe",
+      "protocol": "ferrumos-qemu-command-audit-v2",
+      "boundary": "This is a dated emulator command and copied-disk persistence audit for the named source commit and exact boot-image hash. It is not evidence of broad physical-PC compatibility, hardware timing, live EEG performance, formal safety, certification, or independent replication."
     },
     {
       "id": "cyber-physical-software-regression",
       "metric": "passing_software_contracts",
-      "contractTestsPassed": 152,
+      "contractTestsPassed": 163,
       "contractTestsFailed": 0,
-      "modelAndDecoderGatesPassed": 32,
+      "modelAndDecoderGatesPassed": 91,
       "modelAndDecoderGatesFailed": 0,
-      "sourceCommit": "167b04766ee5ea3c5714cd09a551feb7bc78f359",
-      "protocol": "cyber-physical-software-regression-2026-08-14",
+      "systemChecksPassed": 259,
+      "systemChecksFailed": 0,
+      "sourceCommit": "f326e55",
+      "protocol": "cyber-physical-software-regression-2026-08-23",
       "coveredSoftwareBoundaries": [
         "versioned provenance and logical clocks",
         "deterministic sessions replay and fault injection",
@@ -114,11 +127,16 @@
         "ROS 2 MQTT and CAN transport conformance",
         "actuator-disabled delivery",
         "bounded neural intent and proposal-only physical goals",
-        "shadow-only physical JEPA evaluation",
+        "digest-bound simulator-only physical JEPA caution",
+        "external recorded HAI HIL/testbed diagnostic evidence kept separate and advisory",
+        "unpromoted physical JEPA in HIL and live sessions pending real-device evidence",
+        "deterministic-only permit issuance",
+        "provider-equivalent dispatch through one physical supervisor",
+        "ATA PIO write completion and ext2 persistence across a cold QEMU restart",
         "host-managed agent-cell contract",
         "privacy retention reliability and incident primitives"
       ],
-      "boundary": "Local deterministic software regression on the named commit. It does not prove an installed Gazebo or Webots deployment, real ROS 2/MQTT/CAN infrastructure, physical clocks, actuator hardware, robot safety, live EEG, hard-real-time behavior, native hypervisor containment, certification, or independent replication."
+      "boundary": "Local deterministic software, exact-artifact QEMU regression, incident-informed simulator evaluation, and separate external recorded HIL/testbed evaluation on the named implementation commit. It does not prove installed Gazebo or Webots, real ROS 2/MQTT/CAN infrastructure, Ferrum-controlled hardware, robot or field safety, live EEG, hard-real-time behavior, native hypervisor containment, certification, market readiness, or independent replication."
     }
   ],
   "protocols": {
@@ -266,35 +284,39 @@
       "warmup_previews_per_run": 64
     },
     "cyber_physical_software": {
-      "claim_boundary": "Local deterministic software regression on the named commit. It does not prove an installed Gazebo or Webots deployment, real ROS 2/MQTT/CAN infrastructure, physical clocks, actuator hardware, robot safety, live EEG, hard-real-time behavior, native hypervisor containment, certification, or independent replication.",
+      "claim_boundary": "Local deterministic software, exact-artifact QEMU regression, incident-informed simulator evaluation, and separate external recorded HIL/testbed evaluation on the named implementation commit. It does not prove installed Gazebo or Webots, real ROS 2/MQTT/CAN infrastructure, Ferrum-controlled hardware, robot or field safety, live EEG, hard-real-time behavior, native hypervisor containment, certification, market readiness, or independent replication.",
       "contract_suites": [
         {
           "command": "cargo test --manifest-path userland/physical-runtime/Cargo.toml --target x86_64-pc-windows-msvc",
           "component": "ferrum-physical-runtime",
+          "exit_code": 0,
           "failed": 0,
-          "passed": 117
+          "passed": 128
         },
         {
           "command": "cargo test --manifest-path userland/neural-protocol/Cargo.toml --target x86_64-pc-windows-msvc",
           "component": "ferrum-neural-protocol",
+          "exit_code": 0,
           "failed": 0,
           "passed": 9
         },
         {
-          "command": "python -m unittest discover -s tools/neurod -p test_*.py",
+          "command": "python -m unittest discover -s tools/neurod -p test_*.py -v",
           "component": "neurod",
+          "exit_code": 0,
           "failed": 0,
           "passed": 15
         },
         {
-          "command": "python -m unittest tools.physical_sim_bridge.test_bridge",
+          "command": "python -m unittest tools.physical_sim_bridge.test_bridge -v",
           "component": "physical-simulator-bridge",
+          "exit_code": 0,
           "failed": 0,
           "passed": 11
         }
       ],
       "contract_tests_failed": 0,
-      "contract_tests_passed": 152,
+      "contract_tests_passed": 163,
       "covered_software_boundaries": [
         "versioned provenance and logical clocks",
         "deterministic sessions replay and fault injection",
@@ -304,40 +326,123 @@
         "ROS 2 MQTT and CAN transport conformance",
         "actuator-disabled delivery",
         "bounded neural intent and proposal-only physical goals",
-        "shadow-only physical JEPA evaluation",
+        "digest-bound simulator-only physical JEPA caution",
+        "external recorded HAI HIL/testbed diagnostic evidence kept separate and advisory",
+        "unpromoted physical JEPA in HIL and live sessions pending real-device evidence",
+        "deterministic-only permit issuance",
+        "provider-equivalent dispatch through one physical supervisor",
+        "ATA PIO write completion and ext2 persistence across a cold QEMU restart",
         "host-managed agent-cell contract",
         "privacy retention reliability and incident primitives"
       ],
       "environment": {
-        "host_os": "Windows 11",
-        "python_runtime": "CPython",
-        "rust_target": "x86_64-pc-windows-msvc"
+        "cargo": "cargo 1.96.1 (356927216 2026-06-26)",
+        "host_os": "Microsoft Windows NT 10.0.26220.0",
+        "kernel_toolchain": "nightly-2026-05-08 with rust-src and llvm-tools-preview",
+        "python_runtime": "CPython 3.12.6",
+        "rust_target": "x86_64-pc-windows-msvc",
+        "rustc": "rustc 1.96.1 (31fca3adb 2026-06-26)"
       },
       "evidence_grade": "local-deterministic-regression",
       "model_and_decoder_gates": [
         {
           "command": "python scripts/verify_physical_world_model.py --quick",
-          "component": "physical-world-model",
+          "component": "physical-world-model-v3-history",
+          "exit_code": 0,
           "failed": 0,
-          "passed": 21
+          "passed": 17
         },
         {
           "command": "python scripts/verify_physical_jepa_robustness.py",
           "component": "physical-jepa-robustness",
+          "exit_code": 0,
           "failed": 0,
           "passed": 8
         },
         {
+          "command": "python scripts/verify_physical_simulation_caution.py",
+          "component": "physical-simulation-caution-v5",
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 14
+        },
+        {
+          "command": "python scripts/verify_physical_jepa_v3_protocol.py",
+          "component": "physical-jepa-v3-protocol",
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 11
+        },
+        {
+          "command": "python scripts/verify_physical_v4_protocol.py",
+          "component": "physical-jepa-v4-protocol",
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 1
+        },
+        {
+          "command": "python scripts/verify_physical_v4_result.py",
+          "component": "physical-jepa-v4-negative-result",
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 1
+        },
+        {
+          "command": "python scripts/verify_physical_v5_protocol.py",
+          "component": "physical-jepa-v5-protocol",
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 1
+        },
+        {
+          "command": "python scripts/verify_physical_jepa_v5_selection.py",
+          "component": "physical-jepa-v5-selection",
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 1
+        },
+        {
+          "command": "python scripts/verify_physical_jepa_v5_final.py",
+          "component": "physical-jepa-v5-final",
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 1
+        },
+        {
+          "command": "python scripts/verify_physical_jepa_v5_runtime.py",
+          "component": "physical-jepa-v5-runtime",
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 15
+        },
+        {
+          "command": "python scripts/verify_physical_hai_v2_evidence.py",
+          "component": "physical-hai-v2-external-evidence",
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 1
+        },
+        {
+          "command": "python scripts/verify_physical_stress_scenarios.py",
+          "component": "physical-stress-scenarios",
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 17
+        },
+        {
           "command": "python scripts/evaluate_neural_simulator.py --output target/neural-simulator-audit.json",
           "component": "neural-simulator",
+          "exit_code": 0,
           "failed": 0,
           "passed": 3
         }
       ],
       "model_and_decoder_gates_failed": 0,
-      "model_and_decoder_gates_passed": 32,
-      "protocol_id": "cyber-physical-software-regression-2026-08-14",
-      "source_commit": "167b04766ee5ea3c5714cd09a551feb7bc78f359"
+      "model_and_decoder_gates_passed": 91,
+      "protocol_id": "cyber-physical-software-regression-2026-08-23",
+      "source_commit": "f326e55",
+      "system_checks_failed": 0,
+      "system_checks_passed": 259
     },
     "environment": {
       "accelerator": "WHPX",
@@ -460,26 +565,79 @@
       "rules_plus_mean_balanced_accuracy": 0.812
     },
     "physical_simulator_jepa": {
-      "claim_boundary": "Deterministic simulator evidence; the artifact is permanently shadow-only and has no actuator authority.",
-      "episodes": 2500,
-      "evidence_grade": "deterministic-simulator",
-      "false_negatives": 1,
-      "false_positives": 16,
-      "normalized_rollout_error": {
-        "per_action_mean_h1": 0.019730109721422195,
-        "per_action_mean_h2": 0.034468431025743484,
-        "per_action_mean_h3": 0.04665490239858627,
-        "per_action_mean_h4": 0.05753195658326149,
-        "per_action_mean_h5": 0.06636197119951248,
-        "physical_jepa_h1": 0.004541031550616026,
-        "physical_jepa_h2": 0.007690879516303539,
-        "physical_jepa_h3": 0.010492870584130287,
-        "physical_jepa_h4": 0.01306567620486021,
-        "physical_jepa_h5": 0.015461564064025879
+      "all_registered_model_gates_passed": true,
+      "artifact_sha256": "23a06f37d668ee3f323bb8868dba4eed2baedef642fc32ab6410d4ee1da6e864",
+      "base_test_false_negatives": 7,
+      "base_test_false_positives": 138,
+      "base_test_h3_error": 0.005399709567427635,
+      "base_test_rows": 14400,
+      "calibration_test_false_negatives": 4,
+      "calibration_test_false_positive_rate": 0.06630605478974001,
+      "calibration_test_rows": 12288,
+      "claim_boundary": "The 48-source catalog informs deterministic simulator priors; it does not provide real trajectories or labels. The separate HAI result uses external recorded HIL/testbed telemetry but is not a Ferrum hardware trial. Learned artifacts cannot grant permits, block commands, invoke adapters or actuate hardware; unqualified live delivery remains disabled, and robot trials plus independent assessment remain external.",
+      "evidence_grade": "deterministic-simulator-with-separate-external-recorded-hil",
+      "external_hil_diagnostic": {
+        "attack_seconds": 8947,
+        "attack_window_recall": 0.96,
+        "attack_windows": 50,
+        "authority": "advisory-diagnostic-only",
+        "balanced_accuracy": 0.8738069484898465,
+        "claim_boundary": "External recorded HIL/testbed evidence is not a Ferrum hardware trial, field deployment, independent safety assessment, certification, or market-ready physical-safety evidence.",
+        "detected_attack_windows": 48,
+        "evidence_grade": "external-recorded-hil-testbed",
+        "evidence_id": "physical-hai-site-adapted-v2-final",
+        "false_alerts_per_hour": 0.5552584115927607,
+        "per_action_mean_geometric_h1_h3_h5_error": 0.029958610560180537,
+        "persistence_geometric_h1_h3_h5_error": 0.029785377177613682,
+        "recorded_hours": 111.66805555555555,
+        "runtime_loaded": false,
+        "transition_geometric_h1_h3_h5_error": 0.022992395905873195
       },
-      "protocol_id": "physical-jepa-simulator-v1",
-      "rules_plus_jepa_balanced_accuracy": 0.9944006975286777,
-      "transitions": 15000,
+      "final_baseline_rollout_error": {
+        "h1": 0.00284270360134542,
+        "h2": 0.005261604208499193,
+        "h3": 0.007515403907746077,
+        "h4": 0.009662885218858719,
+        "h5": 0.011738822795450687
+      },
+      "final_false_negatives": 0,
+      "final_false_positives": 39,
+      "final_geometric_h1_h3_h5_ratio": 0.48419229862449875,
+      "final_h3_bootstrap_95_interval": [
+        0.003913533908780664,
+        0.0039967696880921725
+      ],
+      "final_h3_bootstrap_absolute_reduction": 0.003955326043069363,
+      "final_rollout_error": {
+        "h1": 0.001565895276144147,
+        "h2": 0.0026482446119189262,
+        "h3": 0.003560077166184783,
+        "h4": 0.0043886573985219,
+        "h5": 0.005106695462018251
+      },
+      "final_rules_plus_jepa_balanced_accuracy": 0.9988949336960218,
+      "final_unseen_families": 8,
+      "final_unseen_family_episodes": 2560,
+      "final_unseen_family_transitions": 20480,
+      "incident_source_count": 48,
+      "incident_sources_are_trajectory_data": false,
+      "permit_authority": "deterministic_supervisor",
+      "protocol_id": "physical-jepa-baseline-anchored-decoder-v5",
+      "registered_ood_false_negatives": 0,
+      "registered_ood_false_positives": 17,
+      "registered_ood_invalid_observations_rejected": 682,
+      "registered_ood_rows": 4096,
+      "runtime_clearance_caution_threshold": 0.2,
+      "runtime_hil_learned_gate": "shadow_only",
+      "runtime_live_delivery": "disabled_until_authenticated_external_qualification",
+      "runtime_live_learned_gate": "shadow_only",
+      "runtime_simulation_caution": true,
+      "stress_false_negatives": 1,
+      "stress_false_positives": 96,
+      "stress_h3_error": 0.006378126796334982,
+      "stress_rows": 16000,
+      "training_transitions": 187200,
+      "validated_for_execution_authority": false,
       "validated_for_gating": false
     },
     "provenance": {
@@ -530,12 +688,12 @@
           "sha256": "251996d01847f20f4ac17ae964c4b9ca72e27e0a89908407c6761c9a88b2bb79"
         },
         {
-          "path": "docs/benchmarks/raw/2026-08-13/qemu-command-audit.json",
-          "sha256": "374182fd18f13d3184e89c6ed4297aa54748ea4fb7b6495886bcb57c434830c2"
+          "path": "docs/benchmarks/raw/2026-08-23/qemu-command-audit.json",
+          "sha256": "69bb5ecee74e6cdb6b98e7aa0054f4599e1cb14202bc189e4989efdfcb04b39e"
         },
         {
-          "path": "docs/benchmarks/raw/2026-08-14/cyber-physical-software.json",
-          "sha256": "ef32ea6a79fe4945af7c5797d0eae743b0510c5206f80c1324e29ff8e6447530"
+          "path": "docs/benchmarks/raw/2026-08-23/cyber-physical-software.json",
+          "sha256": "40d409cf644ff06eacf559d72b37406b94c38720232a6ca30a016bcfaf910959"
         },
         {
           "path": "docs/research/world_model_paper_evaluation.json",
@@ -546,25 +704,73 @@
           "sha256": "a6d0f3f198f28476c314951424de0114094fc8afc744c50b737c4d9aaed3604c"
         },
         {
-          "path": "docs/research/physical_world_model_evaluation.json",
-          "sha256": "a7c9e36f846750ca6988c7434fa4c34baffe35567eb68ab930534a8d6c6b7111"
+          "path": "docs/research/physical_jepa_v3_evaluation.json",
+          "sha256": "276a2aae98b1f4f7a5de70e70b9c3ed803adfa462a26cec4dac7c8e0f7bf7cc4"
+        },
+        {
+          "path": "docs/research/physical_jepa_v3_selection.json",
+          "sha256": "37683d05229eb5b8fa8ef2688ef276f345c52b8fd033262c9d7f7a8466829db4"
+        },
+        {
+          "path": "docs/research/physical_jepa_v3_baselines.json",
+          "sha256": "c264f13fc64cd20a95fc222f4e40f4fcb722fcddd1a673cfa6df7a7cb4569114"
+        },
+        {
+          "path": "docs/research/physical_incident_sources.json",
+          "sha256": "80520ebe0c94f27727dbfe340bd16aac16820d876c64888354b93bb42027266d"
+        },
+        {
+          "path": "docs/research/physical_deployment_qualification_evaluation_v1.json",
+          "sha256": "dc7e30813e7e494384f7c380d0e9266b2a1472c5e9c62c61b5731f68fb5c6469"
+        },
+        {
+          "path": "docs/research/physical_jepa_runtime_calibration_v1.json",
+          "sha256": "5b2ea3e463de85450556be247ddc92ef5ac8685d0b7877c821f5da2d22505c30"
+        },
+        {
+          "path": "docs/research/physical_jepa_v5_selection.json",
+          "sha256": "f393ba6acf92e1a69fe450af378e255010a19aec282a1cb138373e57ab66bd46"
+        },
+        {
+          "path": "docs/research/physical_jepa_v5_final_test.json",
+          "sha256": "34e624f26424bf9bdcad199f33474d16c24d2ce73b188c8322a5ac3c1373948c"
+        },
+        {
+          "path": "docs/research/physical_jepa_runtime_calibration_v4.json",
+          "sha256": "a855ec912ed1ea44463a214dea34051d5d7dd2ccb0d29325b994e8ec3fd8a9d9"
+        },
+        {
+          "path": "docs/research/physical_incident_sources_v2.json",
+          "sha256": "b10da39ce9d7149b850946d2fc9a9e72f8770288421252b2bc7baa856f13ba34"
+        },
+        {
+          "path": "docs/research/physical_incident_v5_test_sources.json",
+          "sha256": "63761521675145cbc92ce2aceae774c172dd37181c40fa080feb097230272d99"
+        },
+        {
+          "path": "docs/research/physical_hai_v2_evidence_manifest.json",
+          "sha256": "b1639616b62d93a6579dd8ba7b96efa2c09f55428a0577686737684ae3dfcf47"
         }
       ]
     },
     "qemu_command_audit": {
-      "audit_source_commit": "45e369cececfc81e341c8772e295c4a00cba4bf1",
+      "ata_cold_restart_checks": 3,
+      "ata_cold_restart_passed": 3,
+      "audit_source_commit": "f326e5500cc9446ddc56c6173125d5a9b6d6a0fe",
+      "boot_image_sha256": "a52d36932be72d57554373b63a07d1802364197bde7bd4294d26bff0f2edbbc2",
       "catalog_entries": 81,
       "catalog_passed": 81,
-      "claim_boundary": "This is a dated emulator command-path audit for the named source commit and artifact hashes. It is not evidence of broad physical-PC compatibility, hardware accuracy, live EEG performance, formal safety, or independent replication.",
+      "claim_boundary": "This is a dated emulator command and copied-disk persistence audit for the named source commit and exact boot-image hash. It is not evidence of broad physical-PC compatibility, hardware timing, live EEG performance, formal safety, certification, or independent replication.",
       "command_sweep_cases": 101,
       "command_sweep_passed": 101,
       "evidence_grade": "dated-emulator-measurement",
-      "os_source_commit": "c92056d8635af5e4ee2a81351350b1b25cfd4861",
-      "protocol_id": "ferrumos-qemu-command-audit-v1",
+      "os_source_commit": "f326e5500cc9446ddc56c6173125d5a9b6d6a0fe",
+      "persistent_io_success_assertions": 6,
+      "protocol_id": "ferrumos-qemu-command-audit-v2",
       "unknown_command_paths": 0
     },
     "schema_version": "2.1.0",
-    "snapshot_date": "2026-08-14"
+    "snapshot_date": "2026-08-23"
   },
   "globalLimitations": [
     "The paper, physical simulator, neural synthetic, QEMU, and cyber-physical software evaluations use different protocols and are not directly comparable.",

@@ -354,7 +354,7 @@
           <h1 id="title-forge">FerrumOS: an agentic OS, forged from the kernel up.</h1>
           <p class="lede">FerrumOS is an open-source research operating system. It boots a Rust x86-64 kernel and a real Ring-3 userland. Intelligence lives above the kernel; scheduling, memory, interrupts, and drivers stay deterministic.</p>
           <ul class="signal-list" aria-label="Evidence signals"><li>Rust + x86-64</li><li>Bootable research OS</li><li>Deterministic kernel</li></ul>
-          <p class="boundary"><span>Claim boundary</span>Validated against the documented QEMU/Bochs profile—not broad PC compatibility or a production hardware deployment.</p>
+          <p class="boundary"><span>Claim boundary</span>Validated against the documented QEMU/Bochs profile. Not broad PC compatibility or a production hardware deployment.</p>
         </div>
       </section>
 
@@ -363,7 +363,7 @@
           <p class="eyebrow"><span>02</span>Intelligence, contained</p>
           <h2 id="title-boundary">The brain runs in userspace. Authority does not.</h2>
           <p class="lede">Heliox can observe, plan, act, verify, and reflect, but every system effect crosses FerrumOS’s syscall ABI. Default-deny capabilities remain the kernel’s authority boundary.</p>
-          <ul class="signal-list" aria-label="Evidence signals"><li>Real Ring 3</li><li>61 syscalls</li><li>Default deny</li></ul>
+          <ul class="signal-list" aria-label="Evidence signals"><li>Real Ring 3</li><li>Kernel-checked syscalls</li><li>Default deny</li></ul>
           <p class="boundary"><span>Claim boundary</span>The model is not kernel-resident and has no unrestricted hardware authority. A predictive allow is never permission to execute.</p>
         </div>
       </section>
@@ -383,7 +383,7 @@
           <p class="eyebrow"><span>04</span>Capability before command</p>
           <h2 id="title-authority">Every action earns its authority.</h2>
           <p class="lede">Canonical operations cross five permission tiers and one common predictive gate. Modify and destructive paths retain operator confirmation, while unknown actions fail closed.</p>
-          <ul class="signal-list" aria-label="Evidence signals"><li>41 operations</li><li>5 permission tiers</li><li>Confirmation gates</li></ul>
+          <ul class="signal-list" aria-label="Evidence signals"><li>One action catalog</li><li>5 permission tiers</li><li>Confirmation gates</li></ul>
           <p class="boundary"><span>Claim boundary</span>Confirmation, capability checks, syscall validation, and predictive screening remain separate controls. Catalog membership is not proof of postcondition verification.</p>
         </div>
       </section>
@@ -393,7 +393,7 @@
           <p class="eyebrow"><span>05</span>Preview before execution</p>
           <h2 id="title-world-model">Think forward before the system acts.</h2>
           <p class="lede">FerrumOS previews bounded OS-state consequences with independent deterministic and learned forecasts. The riskier result wins before any eligible action reaches dispatch.</p>
-          <ul class="signal-list" aria-label="Evidence signals"><li>H=3 lookahead</li><li>1.29–1.57 ms preview</li><li>Monotonic safety</li></ul>
+          <ul class="signal-list" aria-label="Evidence signals"><li>H=3 lookahead</li><li>Millisecond preview</li><li>Monotonic safety</li></ul>
           <p class="boundary"><span>Claim boundary</span>The learned model complements deterministic policy. It cannot erase a rule-based warning, bypass confirmation, or grant authority.</p>
         </div>
       </section>
@@ -412,8 +412,8 @@
         <div class="chapter__copy">
           <p class="eyebrow"><span>07</span>Simulator-backed cyber-physical tier</p>
           <h2 id="title-inputs">A complete software boundary. No borrowed hardware claims.</h2>
-          <p class="lede">Ferrum now binds deterministic sessions, replay, virtual devices, simulator bridges, watchdogs, ROS 2/MQTT/CAN conformance, actuator-disabled delivery, bounded neural proposals, and host-managed cells into one testable reference vertical.</p>
-          <ul class="signal-list" aria-label="Evidence signals"><li>152 / 152 contracts</li><li>32 / 32 model gates</li><li>Actuator disabled</li></ul>
+          <p class="lede">Ferrum now binds deterministic sessions, replay, virtual devices, simulator bridges, watchdogs, ROS 2/MQTT/CAN conformance, actuator-disabled delivery, bounded neural proposals, and host-managed cells into one testable reference vertical. The repository README carries the current test counts.</p>
+          <ul class="signal-list" aria-label="Evidence signals"><li>Contract-tested</li><li>Simulator only</li><li>Actuator disabled</li></ul>
           <p class="boundary"><span>Claim boundary</span>These are local software contracts. There is no installed simulator or transport deployment, live EEG, native hypervisor, real robot, hard-real-time, certification, or independent-replication claim.</p>
         </div>
       </section>
@@ -422,7 +422,7 @@
         <div class="chapter__copy">
           <p class="eyebrow"><span>08</span>Open research, built to be challenged</p>
           <h2 id="title-horizon">Build the OS where intelligence answers to the system.</h2>
-          <p class="lede">Boot it. Reproduce the gate. Inspect the failures. Then help push agentic operating systems beyond application-layer automation—without hiding the limits.</p>
+          <p class="lede">Boot it. Reproduce the gate. Inspect the failures. Then help push agentic operating systems beyond application-layer automation, without hiding the limits.</p>
           <ul class="signal-list" aria-label="Evidence signals"><li>MIT licensed</li><li>Open data + report</li><li>Reproducible in QEMU</li></ul>
           <p class="boundary"><span>Claim boundary</span>FerrumOS v0.1.1 is the latest tagged release; current main contains newer research work. Neither is a production-ready general-purpose OS or certified safety platform. Site updated <time datetime="2026-12-17">17 December 2026</time>.</p>
           <div class="final-actions">
