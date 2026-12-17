@@ -35,7 +35,7 @@ The capability and benchmark documents identify the exact FerrumOS source commit
 node scripts/sync-public-evidence.mjs ../cursor-os-base public
 ```
 
-FerrumOS v0.1.1 is a research OS and QEMU appliance. Current-main cyber-physical results are local simulator-backed software evidence; neural results are synthetic/recorded evidence only, and no installed third-party deployment, native hypervisor, formal-safety, medical, live-EEG, real-robot, hard-real-time, or broad-PC-compatibility claim is made.
+FerrumOS v0.2.0 is a research OS and QEMU appliance. Current-main cyber-physical results are local simulator-backed software evidence; neural results are synthetic/recorded evidence only, and no installed third-party deployment, native hypervisor, formal-safety, medical, live-EEG, real-robot, hard-real-time, or broad-PC-compatibility claim is made.
 
 ## Local development
 

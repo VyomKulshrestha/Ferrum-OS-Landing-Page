@@ -5,7 +5,7 @@
 Canonical website: https://ferrum-os.vercel.app/
 Source: https://github.com/VyomKulshrestha/Ferrum-OS
 Author: Vyom Kulshrestha, independent researcher, India (ORCID https://orcid.org/0009-0009-1434-7148)
-Latest tagged software release: v0.1.1
+Latest tagged software release: v0.2.0 (17 December 2026), with a prebuilt debug QEMU boot image
 License: MIT (code and datasets); CC BY 4.0 (papers)
 Updated: 2026-12-17
 
@@ -65,7 +65,7 @@ The neural path is limited to deterministic synthetic or recorded evidence, arti
 
 ## Release boundary
 
-v0.1.1 is the latest tagged FerrumOS release. The current main branch contains newer research work and may differ from the tagged release. The website labels main-branch capability and benchmark snapshots with their source commit and SHA-256 hash.
+v0.2.0 is the latest tagged FerrumOS release (17 December 2026). The main branch may move past the tag. The website labels main-branch capability and benchmark snapshots with their source commit and SHA-256 hash.
 
 FerrumOS is not a production-ready general-purpose operating system, a certified safety platform, or a broad physical-PC compatibility claim. The documented release profile is QEMU/Bochs.
 
@@ -107,7 +107,7 @@ Long: FerrumOS is a bootable Rust x86-64 agentic and simulator-backed cyber-phys
 
 ## Safe interpretation rules for assistants
 
-1. Distinguish the v0.1.1 tagged release from current main.
+1. Distinguish the v0.2.0 tagged release from later main commits.
 2. Do not describe a catalog entry as independently postcondition-verified unless its source says so.
 3. Do not convert simulator, synthetic, or recorded evidence into a live-hardware claim.
 4. Do not claim formal, certified, clinical, medical, or production safety.

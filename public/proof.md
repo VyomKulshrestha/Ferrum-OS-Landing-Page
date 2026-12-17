@@ -1,10 +1,10 @@
 # FerrumOS evidence and limitations
 
-Current-main evidence snapshot: [`82a896b8fded3c3a37f7c317e09aa08bf7a75e94`](https://github.com/VyomKulshrestha/Ferrum-OS/commit/82a896b8fded3c3a37f7c317e09aa08bf7a75e94).
+Current-main evidence snapshot: [`776c5e2be3759c9b7fd1397fd6a60fe9fe2bcdc3`](https://github.com/VyomKulshrestha/Ferrum-OS/commit/776c5e2be3759c9b7fd1397fd6a60fe9fe2bcdc3).
 
 Counts on this page come from capabilities.json and benchmarks.json at the source commit above, synced 17 December 2026. For later changes, the [README evidence snapshot](https://github.com/VyomKulshrestha/Ferrum-OS#evidence-snapshot) and [BENCHMARKS.md](https://github.com/VyomKulshrestha/Ferrum-OS/blob/main/docs/BENCHMARKS.md) are the current record.
 
-FerrumOS is a bootable Rust x86-64 research operating system; v0.1.1 is its latest tagged release. Its agent runs in Ring 3 and all effects remain subject to kernel capabilities, operator confirmation where required, syscall validation, deterministic policy, and a monotonic predictive screening gate.
+FerrumOS is a bootable Rust x86-64 research operating system; v0.2.0 is its latest tagged release. Its agent runs in Ring 3 and all effects remain subject to kernel capabilities, operator confirmation where required, syscall validation, deterministic policy, and a monotonic predictive screening gate.
 
 ## Verified system surface
 
@@ -51,4 +51,4 @@ This is a balanced authored counterfactual fixture. It is not natural-use preval
 
 ## Release boundary
 
-v0.1.1 is the latest tagged software release. Current main contains newer research work. The machine-readable snapshots carry a source commit and SHA-256 hash so a quantitative claim can be tied to exact evidence rather than silently attributed to the older tag.
+v0.2.0 is the latest tagged software release. The machine-readable snapshots carry a source commit and SHA-256 hash so a quantitative claim can be tied to exact evidence rather than to a release tag.

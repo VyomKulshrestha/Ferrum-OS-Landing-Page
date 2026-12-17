@@ -4,7 +4,7 @@ Updated 2026-12-17 by Vyom Kulshrestha ([ORCID 0009-0009-1434-7148](https://orci
 
 FerrumOS is an open-source research operating system by Vyom Kulshrestha, an independent researcher in India. It boots its own Rust kernel on x86-64 and runs a graphical Ring-3 userland. An AI agent runs there as an ordinary user process, and every effect it wants crosses the kernel's system-call boundary, where capability checks, five permission tiers, operator confirmation and deterministic policy decide what happens. A learned world model previews the consequences of an action and can add caution, but it can never grant authority.
 
-The project publishes its code under the MIT license on [GitHub](https://github.com/VyomKulshrestha/Ferrum-OS) and its papers and datasets on Zenodo with DOIs. The latest tagged release is v0.1.1, tested on a documented QEMU and Bochs emulator profile. It is research software, not a production operating system.
+The project publishes its code under the MIT license on [GitHub](https://github.com/VyomKulshrestha/Ferrum-OS) and its papers and datasets on Zenodo with DOIs. The latest tagged release is v0.2.0, tested on a documented QEMU and Bochs emulator profile. It is research software, not a production operating system.
 
 ## Other things called Ferrum
 
@@ -48,7 +48,7 @@ Before an eligible action runs, FerrumOS previews its effect on the operating-sy
 
 ### Can I download and run FerrumOS?
 
-Yes, from source. The v0.1.1 release on GitHub has source archives but no prebuilt disk image, so you build the kernel and boot it in QEMU with the [build instructions](https://github.com/VyomKulshrestha/Ferrum-OS#build). Support is scoped to the documented QEMU and Bochs profile, not to arbitrary PCs.
+Yes. The [v0.2.0 release](https://github.com/VyomKulshrestha/Ferrum-OS/releases/tag/v0.2.0) on GitHub has a prebuilt debug boot image (bootimage-ferrumos.bin, with SHA256SUMS) that boots in QEMU, or you can build the kernel from source with the [build instructions](https://github.com/VyomKulshrestha/Ferrum-OS#build). Support is scoped to the documented QEMU and Bochs profile, not to arbitrary PCs.
 
 ### Is FerrumOS ready for production use, robots or medical devices?
 
@@ -68,7 +68,7 @@ The FerrumOS code and datasets are MIT licensed. The papers are published under 
 
 ### What is the latest version?
 
-The latest tagged software release is v0.1.1, from 27 July 2026. The main branch contains newer research work, so the machine-readable snapshots on this site name the exact source commit they describe.
+The latest tagged software release is v0.2.0, from 17 December 2026; v0.1.1 came out on 27 July 2026. Main may move past the tag, so the machine-readable snapshots on this site name the exact source commit they describe.
 
 ### How is FerrumOS related to Heliox OS?
 

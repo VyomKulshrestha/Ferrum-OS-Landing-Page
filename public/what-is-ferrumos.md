@@ -9,7 +9,7 @@ Updated 2026-12-17. Canonical identity page for FerrumOS.
 - Author: Vyom Kulshrestha, independent researcher, India. ORCID: https://orcid.org/0009-0009-1434-7148
 - Website: https://ferrum-os.vercel.app/
 - Source code: https://github.com/VyomKulshrestha/Ferrum-OS (MIT license)
-- Latest tagged release: v0.1.1, 27 July 2026. Source archives only; no prebuilt disk image.
+- Latest tagged release: v0.2.0, 17 December 2026. Source archives plus a prebuilt debug QEMU boot image with SHA256SUMS.
 - Tested platform: a documented QEMU and Bochs emulator profile on x86-64.
 - Papers: five open-access papers on Zenodo under CC BY 4.0, listed below.
 

@@ -15,6 +15,8 @@ const readCommittedSnapshot = (path) => {
 }
 
 const sourceCommit = execFileSync('git', ['-C', sourceRoot, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+// The release version follows the source tree's codemeta.json instead of a fixed string.
+const releaseVersion = JSON.parse(execFileSync('git', ['-C', sourceRoot, 'show', 'HEAD:codemeta.json'], { encoding: 'utf8' })).version
 
 // Count the kernel syscall ABI from the committed source instead of a fixed number,
 // so the published count follows src/syscall/mod.rs.
@@ -47,7 +49,7 @@ const capabilities = {
   $schema: 'https://ferrum-os.vercel.app/schemas/capabilities-v2.schema.json',
   schemaVersion: 2,
   project: 'FerrumOS',
-  releaseVersion: '0.1.1',
+  releaseVersion,
   source: {
     ...source,
     sha256: capabilitySnapshot.sha256,
@@ -89,7 +91,7 @@ const benchmarks = {
   $schema: 'https://ferrum-os.vercel.app/schemas/benchmarks-v2.schema.json',
   schemaVersion: 2,
   project: 'FerrumOS',
-  releaseVersion: '0.1.1',
+  releaseVersion,
   researchVersion: '1.0.0',
   source: {
     ...source,

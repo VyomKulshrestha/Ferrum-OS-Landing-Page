@@ -2,13 +2,13 @@
   "$schema": "https://ferrum-os.vercel.app/schemas/benchmarks-v2.schema.json",
   "schemaVersion": 2,
   "project": "FerrumOS",
-  "releaseVersion": "0.1.1",
+  "releaseVersion": "0.2.0",
   "researchVersion": "1.0.0",
   "source": {
     "repository": "https://github.com/VyomKulshrestha/Ferrum-OS",
-    "commit": "82a896b8fded3c3a37f7c317e09aa08bf7a75e94",
+    "commit": "776c5e2be3759c9b7fd1397fd6a60fe9fe2bcdc3",
     "snapshotDate": "2026-08-23",
-    "sha256": "b50dada647d7ee8635f4e2be8e74d8c97e08ebeecb97aaa4f3f1f706e42d45e0",
+    "sha256": "48d44e9fc33145280d13fe1ea6d7e2140323eaccfc418b7d9a101d857944139d",
     "raw": "https://raw.githubusercontent.com/VyomKulshrestha/Ferrum-OS/main/benchmarks.json"
   },
   "benchmarks": [
@@ -143,7 +143,7 @@
     "$schema": "https://raw.githubusercontent.com/VyomKulshrestha/Ferrum-OS/main/schemas/benchmarks.schema.json",
     "benchmark_scope": {
       "comparability": "Each section has a distinct protocol; cross-section ranking is invalid.",
-      "latest_tagged_software_release": "v0.1.1",
+      "latest_tagged_software_release": "v0.2.0",
       "source_channel": "current main evidence plus frozen research artifacts"
     },
     "canonical_url": "https://github.com/VyomKulshrestha/Ferrum-OS/blob/main/benchmarks.json",

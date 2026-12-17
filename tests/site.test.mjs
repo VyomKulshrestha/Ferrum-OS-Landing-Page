@@ -113,7 +113,7 @@ test('the landing page exposes semantic and agent-readable evidence', async () =
   assert.match(html, /"sameAs": \[\s*"https:\/\/orcid\.org\/0009-0009-1434-7148"/)
   assert.match(llms, /no live-EEG accuracy or medical claim/i)
   assert.match(llmsFull, /0\.2 percentage-point difference does not establish a material JEPA safety advantage/i)
-  assert.match(llmsFull, /Distinguish the v0\.1\.1 tagged release from current main/i)
+  assert.match(llmsFull, /Distinguish the v0\.2\.0 tagged release from later main commits/i)
   assert.match(proof, /simple baseline result/i)
   assert.match(sitemap, /<loc>https:\/\/ferrum-os\.vercel\.app\/faq<\/loc><lastmod>2026-12-17<\/lastmod>/)
 
@@ -150,8 +150,9 @@ test('the landing page exposes semantic and agent-readable evidence', async () =
   assert.ok(benchmarkData.globalLimitations.length >= 3)
 
   const releaseData = JSON.parse(releases)
-  assert.equal(releaseData.latestTaggedSoftwareRelease, 'v0.1.1')
-  assert.equal(releaseData.development.status, 'newer-than-v0.1.1')
+  assert.equal(releaseData.latestTaggedSoftwareRelease, 'v0.2.0')
+  assert.equal(releaseData.development.status, 'at-or-after-v0.2.0')
+  assert.equal(JSON.parse(capabilities).releaseVersion, '0.2.0')
 
   for (const catalog of [JSON.parse(docsCatalog), JSON.parse(apiCatalog)]) {
     assert.equal(catalog.runtimeControl ?? catalog.controlPlane, false)
@@ -235,7 +236,7 @@ test('deployment metadata negotiates Markdown and enforces browser safety header
   assert.match(proofHtml, /rel="alternate" type="text\/markdown" href="\/proof\.md"/)
   assert.match(researchHtml, /rel="alternate" type="text\/markdown" href="\/research\.md"/)
   assert.match(faqHtml, /rel="alternate" type="text\/markdown" href="\/faq\.md"/)
-  assert.match(markdown, /Current main contains newer research/i)
+  assert.match(markdown, /v0\.2\.0 \(17 December 2026\) is the latest tagged software release/i)
   assert.match(proofMarkdown, /simple baseline result/i)
   assert.match(researchMarkdown, /learned forecast add caution/i)
 

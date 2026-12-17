@@ -2,7 +2,7 @@
 
 Updated 2026-12-17.
 
-Current-main evidence snapshot: [`82a896b8fded3c3a37f7c317e09aa08bf7a75e94`](https://github.com/VyomKulshrestha/Ferrum-OS/commit/82a896b8fded3c3a37f7c317e09aa08bf7a75e94).
+Current-main evidence snapshot: [`776c5e2be3759c9b7fd1397fd6a60fe9fe2bcdc3`](https://github.com/VyomKulshrestha/Ferrum-OS/commit/776c5e2be3759c9b7fd1397fd6a60fe9fe2bcdc3).
 
 FerrumOS studies a narrow systems question: can a learned forecast add caution before an operating-system action while deterministic policy and the kernel retain final authority?
 
@@ -55,4 +55,4 @@ The neural path uses deterministic synthetic or recorded EEG evidence, artifact 
 
 Other work by the same author, not about FerrumOS: [NucleScript: A Programming Language for DNA Data Storage with Checked Effects and Channel-Typed Pools](https://doi.org/10.5281/zenodo.24559216) (2026).
 
-FerrumOS v0.1.1 is the latest tagged software release. Current main contains newer research work and may differ from that tag.
+FerrumOS v0.2.0 (17 December 2026) is the latest tagged software release. Main may move past that tag.

@@ -2,12 +2,12 @@
   "$schema": "https://ferrum-os.vercel.app/schemas/capabilities-v2.schema.json",
   "schemaVersion": 2,
   "project": "FerrumOS",
-  "releaseVersion": "0.1.1",
+  "releaseVersion": "0.2.0",
   "source": {
     "repository": "https://github.com/VyomKulshrestha/Ferrum-OS",
-    "commit": "82a896b8fded3c3a37f7c317e09aa08bf7a75e94",
+    "commit": "776c5e2be3759c9b7fd1397fd6a60fe9fe2bcdc3",
     "snapshotDate": "2026-08-23",
-    "sha256": "e86bc04d5b10cadac7729d00f0e855273df981aa429fc2c16216e11768b5effe"
+    "sha256": "b14aba051d0c0dc8e1f33cea6993c007cb989bd7bdc2b57b78617a7a5e703a44"
   },
   "counts": {
     "canonicalExecutableOperations": 41,
@@ -646,7 +646,7 @@
   ],
   "claimBoundaries": [
     "Catalog membership does not mean each action has an independent semantic postcondition verifier.",
-    "The catalog describes current main source, not the older v0.1.1 tagged source tree.",
+    "The catalog describes current main source; it matched the v0.2.0 tag when the tag was made, and later commits may differ.",
     "Camera input is synthetic in the current release; broad physical-PC compatibility is not claimed.",
     "Neural physical intents remain proposal-only and cannot invoke an actuator adapter."
   ]
